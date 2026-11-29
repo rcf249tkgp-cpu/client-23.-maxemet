@@ -3,7 +3,8 @@
   "private": true,
   "description": "Maxmet Ab – static one-page website (Cloudflare Workers static assets)",
   "scripts": {
-    "dev": "npx wrangler@4 dev --port 8788",
-    "deploy": "npx wrangler@4 deploy"
+    "check:i18n": "node scripts/check-i18n.js",
+    "dev": "node scripts/check-i18n.js && npx wrangler@4 dev --port 8788",
+    "deploy": "node scripts/check-i18n.js && npx wrangler@4 deploy"
   }
 }

@@ -74,10 +74,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=20261129b">
+  <link rel="stylesheet" href="css/style.css?v=20261129c">
 
   <script>document.documentElement.classList.add('js')</script>
-  <script src="js/images.js?v=20261129b"></script>
+  <script src="js/images.js?v=20261129c"></script>
   <script>
     /* Builds responsive image URLs (Unsplash gets resized versions, local files are used as-is)
        and preloads the hero image so it starts downloading immediately. */
@@ -97,8 +97,8 @@
       document.head.appendChild(l);
     })();
   </script>
-  <script src="js/i18n.js?v=20261129b" defer></script>
-  <script src="js/main.js?v=20261129b" defer></script>
+  <script src="js/i18n.js?v=20261129c" defer></script>
+  <script src="js/main.js?v=20261129c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Hoppa till innehållet</a>
@@ -162,7 +162,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-media" data-slot="hero" data-sizes="100vw" data-eager></div>
       <div class="hero-overlay" aria-hidden="true"></div>
-      <span class="hero-side" aria-hidden="true">Maxmet — Est. 2026</span>
+      <span class="hero-side" aria-hidden="true" data-i18n="hero.side">Maxmet — Sedan 2026</span>
       <div class="container hero-content">
         <p class="eyebrow" data-i18n="hero.eyebrow">Metallverkstad i Kyrkslätt</p>
         <h1 id="hero-title" data-i18n="hero.title">Svetsning och specialtillverkning i metall.</h1>
@@ -426,7 +426,7 @@
           </div>
           <!-- Spam honeypot: leave empty -->
           <div class="hp" aria-hidden="true">
-            <label for="f-hp">Leave empty</label>
+            <label for="f-hp" data-i18n="form.hp">Lämna tomt</label>
             <input id="f-hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
           </div>
           <input type="hidden" name="language" value="sv">

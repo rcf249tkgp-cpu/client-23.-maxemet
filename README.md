@@ -141,7 +141,11 @@ Open `public/js/images.js` and change the `src` of a slot. Each `// REPLACE WITH
 
 ## Editing text
 
-All text lives in `public/js/i18n.js`. Swedish is also written directly in `public/index.html` for SEO and no-JS visitors, so when you change Swedish copy, update both places.
+All visible text lives in `public/js/i18n.js` (`sv` and `fi`, same keys in both). Swedish is also written directly in `public/index.html` for SEO and no-JS visitors, so when you change Swedish copy, update both places. Image alt texts are in `public/js/images.js`.
+
+- `npm run check:i18n` fails if a key is missing or empty in either language, if the HTML uses a key that doesn't exist, if an image lacks sv/fi alt text, or if `index.html` contains visible text without a translation key. `npm run dev` and `npm run deploy` run it first.
+- In the browser, a missing key is reported as a `[i18n] missing …` console warning instead of silently showing the other language.
+- After changing CSS/JS, bump the `?v=` number on the `<link>`/`<script>` tags in `index.html` (and `404.html`) so browsers don't combine new HTML with cached old files.
 
 ## Quality checks (last run)
 

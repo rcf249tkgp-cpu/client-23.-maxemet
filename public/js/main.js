@@ -19,14 +19,34 @@
   var lang = DEFAULT_LANG;
   var root = document.documentElement;
 
+  /* All visible text comes from js/i18n.js. A missing key is never hidden:
+     it is reported in the console (and by `npm run check:i18n`). */
+  var warned = {};
+  function warnMissing(what) {
+    if (warned[what]) return;
+    warned[what] = true;
+    if (window.console) console.warn('[i18n] missing ' + what);
+  }
   function t(key) {
     var dict = I18N[lang] || {};
-    return dict[key] != null ? dict[key] : (I18N[DEFAULT_LANG] || {})[key];
+    if (dict[key] != null) return dict[key];
+    warnMissing('"' + key + '" in "' + lang + '"');
+    var fb = (I18N[DEFAULT_LANG] || {})[key];
+    return fb != null ? fb : key;
   }
   function altOf(img) {
     if (!img || !img.alt) return '';
-    return typeof img.alt === 'string' ? img.alt : (img.alt[lang] || img.alt[DEFAULT_LANG] || '');
+    if (typeof img.alt === 'string') return img.alt;
+    if (img.alt[lang]) return img.alt[lang];
+    warnMissing('image alt for ' + img.src + ' in "' + lang + '"');
+    return img.alt[DEFAULT_LANG] || '';
   }
+  // Both dictionaries must have the same keys
+  LANGS.forEach(function (a) {
+    LANGS.forEach(function (b) {
+      if (a !== b) Object.keys(I18N[a] || {}).forEach(function (k) { if ((I18N[b] || {})[k] == null) warnMissing('"' + k + '" in "' + b + '"'); });
+    });
+  });
   function getPath(obj, path) {
     return path.split('.').reduce(function (o, k) { return o ? o[k] : undefined; }, obj);
   }
