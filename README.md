@@ -112,15 +112,16 @@ The site is in **Swedish (default, `/`) and Finnish (`/?lang=fi`)** only.
 - `<html lang>`, the title, the meta description, `canonical`, `og:url` and `og:locale` follow the language shown, so they match the `hreflang` tags in `index.html` and `sitemap.xml`.
 
 ### Quote form (pop-up)
-The form lives in a modal (`#quote-modal` in `public/index.html`), not on the page. Every element with `data-quote` opens it; service rows also carry `data-service`, which pre-fills "Förfrågan gäller: <service>" (never overwriting what the visitor typed).
+The form lives in a modal (`#quote-modal` in `public/index.html`), not on the page. Fields: Namn*, Företag, E-post*, Telefon, Typ av projekt (select), Meddelande*. Every element with `data-quote` opens it; service rows also carry `data-service`, which pre-selects that service as "Typ av projekt" (never overriding a choice already made).
 - **Until an endpoint is set** (the action still contains `YOUR_FORM_ID`), sending opens the visitor's email app with the message filled in, addressed to info@maxmet.fi, and the modal shows a "Nästan klart" note.
 - **Formspree:** create a form, then replace `YOUR_FORM_ID`. The form then sends via `fetch` and shows a success view or an error message in the current language.
 - **Cloudflare:** add a Worker script (`main` in `wrangler.jsonc`) that handles `POST /api/quote`, then point `action` to `/api/quote`.
+- **File uploads are not offered.** The site has no backend that can receive files. With Formspree they need a paid plan; with a Cloudflare Worker they need an email/storage setup on the real domain.
 - Phones: bottom sheet, closes with the X, a swipe down on its header, a tap on the dimmed background or Esc. Page scroll is locked and focus stays inside while it is open.
 
 ## Replacing photos
 
-Open `public/js/images.js` and change the `src` of a slot. Each `// TEMP` line marks a stock photo that should be replaced.
+Open `public/js/images.js` and change the `src` of a slot. Each `// REPLACE WITH MAXMET PHOTO` line marks a stock photo that should be replaced.
 
 - Use a full URL or a local file, e.g. put photos in `public/img/` and use `src: "img/railing-1.jpg"`.
 - Any size or orientation works, phone photos included. Every frame has a fixed aspect ratio and crops with `object-fit: cover`.
@@ -135,7 +136,7 @@ Open `public/js/images.js` and change the `src` of a slot. Each `// TEMP` line m
 - **Header:** logo, FI | SV, and light ring-style phone + menu buttons on phones; on desktop the nav, the number, one "Begär offert" button and FI | SV. It shrinks slightly on scroll.
 - **Hero:** one primary button ("Begär offert") plus a plain "eller ring 040 738 8640" link; a small one-line info row (Kyrkslätt · Grundat 2026 · Företag & privat).
 - **Services:** a compact list; each row opens the quote modal.
-- **Gallery:** the first 6 photos from `js/images.js` show (a swipe row on phones, a bento grid on larger screens); "Visa fler bilder" reveals the rest. Photo 1, 7, 13 … are the large tiles on desktop.
+- **Gallery:** phones get a swipe row with every photo and a thin progress line; desktop gets an even 3-column grid (4:3) with the first 6 photos, captions on hover and "Visa fler bilder" for the rest.
 - **Floating button (phones under 768px):** a small pill (phone icon + "Begär offert") bottom right, above the iPhone home bar. It appears after the hero and hides over the contact section and while the menu or modal is open.
 
 ## Editing text

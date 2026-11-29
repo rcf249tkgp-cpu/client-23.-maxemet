@@ -13,7 +13,7 @@
   var EMAIL = 'info@maxmet.fi';
   var GALLERY_VISIBLE = 6;
   var CARD_WIDTHS = [400, 600, 800, 1200];
-  var GALLERY_WIDTHS = [300, 450, 600, 900, 1200];
+  var GALLERY_WIDTHS = [300, 450, 600, 900];
   var LIGHTBOX_W = 1800;
 
   var lang = DEFAULT_LANG;
@@ -91,20 +91,20 @@
     gallery.forEach(function (cfg, i) {
       var li = document.createElement('li');
       li.className = 'gallery-item';
-      if (i >= GALLERY_VISIBLE) li.hidden = true;
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('data-index', i);
       var frame = document.createElement('div');
       frame.className = 'frame';
-      // The large bento tile (every 6th from the first) gets a bigger image on desktop
-      var big = i % 6 === 0;
       frame.appendChild(buildImg(cfg, {
         widths: GALLERY_WIDTHS, fallbackW: 600,
-        sizes: big ? '(min-width: 768px) 66vw, (min-width: 480px) 46vw, 74vw'
-                   : '(min-width: 1180px) 380px, (min-width: 768px) 33vw, (min-width: 480px) 46vw, 74vw'
+        sizes: '(min-width: 1180px) 376px, (min-width: 768px) 33vw, (min-width: 480px) 46vw, 78vw'
       }));
       btn.appendChild(frame);
+      var cap = document.createElement('span');
+      cap.className = 'gallery-cap';
+      cap.setAttribute('aria-hidden', 'true');
+      btn.appendChild(cap);
       btn.addEventListener('click', function () { openLightbox(i); });
       li.appendChild(btn);
       frag.appendChild(li);
@@ -113,23 +113,34 @@
     updateGalleryLabels();
     if (lb && gallery.length < 2) lb.classList.add('is-single');
 
-    var hiddenCount = gallery.length - GALLERY_VISIBLE;
-    if (more && hiddenCount > 0) {
+    // Desktop shows the first 6 in the grid; phones swipe through all of them
+    var extra = gallery.length - GALLERY_VISIBLE;
+    if (more && extra > 0) {
       more.hidden = false;
-      more.querySelector('.gallery-more-count').textContent = '(+' + hiddenCount + ')';
+      more.querySelector('.gallery-more-count').textContent = '(+' + extra + ')';
       more.addEventListener('click', function () {
-        var first = null;
-        grid.querySelectorAll('.gallery-item[hidden]').forEach(function (li) {
-          li.hidden = false;
-          if (!first) first = li;
-        });
+        grid.classList.add('is-expanded');
         more.hidden = true;
-        if (first) {
-          // Phones: the row scrolls sideways – bring the first new photo into view
-          if (grid.scrollWidth > grid.clientWidth) grid.scrollTo({ left: first.offsetLeft - grid.offsetLeft, behavior: 'smooth' });
-          first.querySelector('button').focus({ preventScroll: grid.scrollWidth > grid.clientWidth });
-        }
+        var first = grid.children[GALLERY_VISIBLE];
+        if (first) first.querySelector('button').focus();
       });
+    }
+
+    // Thin progress line under the swipe row (phones)
+    var bar = document.querySelector('.gallery-progress span');
+    if (bar) {
+      var ticking = false;
+      var update = function () {
+        ticking = false;
+        var max = grid.scrollWidth - grid.clientWidth;
+        var w = max > 0 ? grid.clientWidth / grid.scrollWidth : 1;
+        var x = max > 0 ? (grid.scrollLeft / max) * (1 / w - 1) : 0;
+        bar.style.setProperty('--w', w.toFixed(4));
+        bar.style.setProperty('--x', x.toFixed(4));
+      };
+      grid.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update, { passive: true });
+      update();
     }
   }
 
@@ -137,6 +148,8 @@
     document.querySelectorAll('#gallery-grid button').forEach(function (b) {
       var cfg = gallery[+b.getAttribute('data-index')];
       b.setAttribute('aria-label', t('gallery.open') + ': ' + altOf(cfg));
+      var cap = b.querySelector('.gallery-cap');
+      if (cap) cap.textContent = altOf(cfg);
     });
   }
 
@@ -242,6 +255,8 @@
       if (a.getAttribute('data-lang') === lang) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    var typeSel = document.getElementById('f-type');
+    if (typeSel) for (var i = 1; i < typeSel.options.length; i++) typeSel.options[i].value = typeSel.options[i].textContent;
     var hidden = document.querySelector('#quote-form input[name="language"]');
     if (hidden) hidden.value = lang;
 
@@ -347,7 +362,9 @@
     var form = document.getElementById('quote-form');
     var done = document.getElementById('form-done');
     if (!modal || typeof modal.showModal !== 'function') return; // old browsers: links fall back to #contact / mailto
-    var msg = document.getElementById('f-message');
+    var typeSel = document.getElementById('f-type');
+    var syncType = function () { typeSel.classList.toggle('is-empty', !typeSel.value); };
+    typeSel.addEventListener('change', syncType);
     var status = form.querySelector('.form-status');
     var btn = form.querySelector('button[type="submit"]');
     var btnLabel = btn.querySelector('[data-i18n]');
@@ -356,7 +373,7 @@
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function resetState() {
-      if (!done.hidden) { form.reset(); delete msg.dataset.prefilled; }
+      if (!done.hidden) form.reset();
       done.hidden = true;
       form.hidden = false;
       status.textContent = '';
@@ -368,14 +385,12 @@
       if (modal.open) return;
       opener = document.activeElement;
       resetState();
-      if (serviceKey) {
-        var prefix = t('form.prefill') + t(serviceKey) + '\n';
-        // Only fill an empty field (or one we pre-filled earlier) – never overwrite what the visitor wrote
-        if (!msg.value.trim() || msg.dataset.prefilled === msg.value) {
-          msg.value = prefix;
-          msg.dataset.prefilled = prefix;
-        }
+      // A service row pre-selects its project type (never overrides a choice already made)
+      if (serviceKey && !typeSel.value) {
+        var opt = typeSel.querySelector('option[data-i18n="' + serviceKey + '"]');
+        if (opt) typeSel.value = opt.value;
       }
+      syncType();
       setMenu(false);
       modal.showModal();
       modal.querySelector('.modal-body').scrollTop = 0;
@@ -460,7 +475,9 @@
       // Until a real endpoint is set, hand the message to the visitor's email app
       if (/YOUR_FORM_ID/.test(form.action)) {
         var d = new FormData(form);
-        var body = d.get('message') + '\n\n—\n' + d.get('name') + '\n' + d.get('email') + (d.get('phone') ? '\n' + d.get('phone') : '');
+        var lines = [d.get('name'), d.get('company'), d.get('email'), d.get('phone')].filter(function (v) { return v && String(v).trim(); });
+        var body = (d.get('project_type') ? t('form.type') + ': ' + d.get('project_type') + '\n\n' : '') +
+          d.get('message') + '\n\n—\n' + lines.join('\n');
         location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(t('form.mailSubject')) + '&body=' + encodeURIComponent(body);
         showDone('form.mailtoTitle', 'form.mailto');
         return;

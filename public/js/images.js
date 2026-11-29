@@ -14,13 +14,13 @@
      The first 6 are shown; the rest appear behind a "Visa fler" button.
      Put the best photos first – photo 1 is shown largest on desktop.
 
-   Search for "TEMP" to find every temporary stock photo that should be
+   Search for "REPLACE WITH MAXMET PHOTO" to find every temporary stock photo that should be
    replaced with the client's own photos.
    ========================================================================== */
 
 window.MAXMET_IMAGES = {
   hero: {
-    // TEMP – Unsplash stock photo
+    // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
     src: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1",
     position: "65% 55%",
     alt: {
@@ -30,7 +30,7 @@ window.MAXMET_IMAGES = {
   },
 
   about: {
-    // TEMP – Unsplash stock photo
+    // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
     src: "https://images.unsplash.com/photo-1683470157212-cd4005549fce",
     alt: {
       sv: "Svetsare arbetar på en stålkonstruktion i verkstaden",
@@ -40,7 +40,7 @@ window.MAXMET_IMAGES = {
 
   gallery: [
     {
-      // TEMP – Unsplash stock photo
+      // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
       src: "https://images.unsplash.com/photo-1698664683348-f9f35b809821",
       alt: {
         sv: "Svetsning av en stålprofil",
@@ -48,7 +48,7 @@ window.MAXMET_IMAGES = {
       }
     },
     {
-    // TEMP – Unsplash stock photo
+    // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
     src: "https://images.unsplash.com/photo-1769152683420-f4eff91cb30b",
     alt: {
       sv: "Specialtillverkade metalldelar på en ritning",
@@ -56,7 +56,7 @@ window.MAXMET_IMAGES = {
     }
   },
     {
-      // TEMP – Unsplash stock photo
+      // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
       src: "https://images.unsplash.com/photo-1735494033576-9c882e80504c",
       alt: {
         sv: "Laserskärning av stålplåt",
@@ -64,7 +64,7 @@ window.MAXMET_IMAGES = {
       }
     },
     {
-    // TEMP – Unsplash stock photo
+    // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
     src: "https://images.unsplash.com/photo-1455165814004-1126a7199f9b",
     alt: {
       sv: "Närbild på svetsning med gnistor",
@@ -72,7 +72,7 @@ window.MAXMET_IMAGES = {
     }
   },
     {
-      // TEMP – Unsplash stock photo
+      // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
       src: "https://images.unsplash.com/photo-1599336840830-b80b7f9ade79",
       alt: {
         sv: "Trappa med räcken i rostfritt stål",
@@ -80,7 +80,7 @@ window.MAXMET_IMAGES = {
       }
     },
     {
-    // TEMP – Unsplash stock photo
+    // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
     src: "https://images.unsplash.com/photo-1738162837340-da3e7a323a09",
     alt: {
       sv: "Plåt bockas i en kantpress",
@@ -88,7 +88,7 @@ window.MAXMET_IMAGES = {
     }
   },
     {
-      // TEMP – Unsplash stock photo
+      // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
       src: "https://images.unsplash.com/photo-1562052579-b30d05e1ec93",
       alt: {
         sv: "Borrning i en metallstång",
@@ -96,7 +96,7 @@ window.MAXMET_IMAGES = {
       }
     },
     {
-    // TEMP – Unsplash stock photo
+    // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
     src: "https://images.unsplash.com/photo-1618446911412-e93bd7f24bf5",
     alt: {
       sv: "Ståltrappa med räcken",
@@ -104,7 +104,7 @@ window.MAXMET_IMAGES = {
     }
   },
     {
-      // TEMP – Unsplash stock photo
+      // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
       src: "https://images.unsplash.com/photo-1683470157197-ee1eb03d67cc",
       alt: {
         sv: "TIG-svetsning på nära håll",
@@ -112,7 +112,7 @@ window.MAXMET_IMAGES = {
       }
     },
     {
-    // TEMP – Unsplash stock photo
+    // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
     src: "https://images.unsplash.com/photo-1564182998523-6923112e7d6b",
     alt: {
       sv: "Vinkelslip bearbetar en stålbalk",
@@ -120,7 +120,7 @@ window.MAXMET_IMAGES = {
     }
   },
     {
-      // TEMP – Unsplash stock photo
+      // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
       src: "https://images.unsplash.com/photo-1548683726-203119be6a39",
       alt: {
         sv: "Färdiga metallflänsar i rad",
@@ -128,7 +128,7 @@ window.MAXMET_IMAGES = {
       }
     },
     {
-    // TEMP – Unsplash stock photo
+    // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
     src: "https://images.unsplash.com/photo-1701788607416-f1b5dd5a09ec",
     alt: {
       sv: "Serie av perforerade metallvinklar",
@@ -136,7 +136,7 @@ window.MAXMET_IMAGES = {
     }
   },
     {
-      // TEMP – Unsplash stock photo
+      // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
       src: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122",
       alt: {
         sv: "Slipning av metall med gnistor",
@@ -144,7 +144,7 @@ window.MAXMET_IMAGES = {
       }
     },
     {
-      // TEMP – Unsplash stock photo
+      // REPLACE WITH MAXMET PHOTO (temporary Unsplash stock photo)
       src: "https://images.unsplash.com/photo-1697698532634-ea59b636ccea",
       alt: {
         sv: "Stålrullar i ett lager",

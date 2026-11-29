@@ -22,7 +22,7 @@
   <meta property="og:url" content="https://maxmet.fi/">
   <meta property="og:locale" content="sv_FI">
   <meta property="og:locale:alternate" content="fi_FI">
-  <!-- TEMP: share image – replace with the client's own photo (1200×630) -->
+  <!-- REPLACE WITH MAXMET PHOTO: share image (1200×630) -->
   <meta property="og:image" content="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&h=630&q=80">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -106,12 +106,6 @@
   <!-- Icon sprite -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="i-custom" viewBox="0 0 24 24"><path d="M3 21h18M6 21V10l6-6 6 6v11"/><path d="M10 21v-6h4v6"/></symbol>
-      <symbol id="i-weld" viewBox="0 0 24 24"><path d="M5 19 14 10M14 10l3-3 2 2-3 3M12 16l1.5 3M16 14l3 1.5M10 14l-1 3"/></symbol>
-      <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M3 17h8l3-10h7"/><path d="M3 20h8.5l3-10H21"/></symbol>
-      <symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M5 14 18 3"/></symbol>
-      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 1-2-2Z"/><path d="m16 4 4 4"/></symbol>
-      <symbol id="i-batch" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
@@ -170,18 +164,18 @@
       <div class="hero-overlay" aria-hidden="true"></div>
       <span class="hero-side" aria-hidden="true">Maxmet — Est. 2026</span>
       <div class="container hero-content">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Metallverkstad · Kyrkslätt</p>
-        <h1 id="hero-title" data-i18n="hero.title">Metallarbete med omsorg om detaljerna.</h1>
-        <p class="hero-lead" data-i18n="hero.lead">Specialtillverkning, svetsning och plåtarbeten – från en enda del till små serier.</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Metallverkstad i Kyrkslätt</p>
+        <h1 id="hero-title" data-i18n="hero.title">Svetsning och specialtillverkning i metall.</h1>
+        <p class="hero-lead" data-i18n="hero.lead">Från enstaka delar och reparationer till räcken, trappor och småserier – för företag och privatpersoner.</p>
         <div class="hero-actions">
           <a class="btn btn-quote" href="#contact" data-quote><span data-i18n="nav.cta">Begär offert</span><svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="text-link hero-call" href="tel:+358407388640"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>040 738 8640</span></a>
         </div>
-        <ul class="hero-meta">
-          <li data-i18n="loc">Kyrkslätt</li>
-          <li data-i18n="hero.meta2">Grundat 2026</li>
-          <li data-i18n="hero.meta3">Företag &amp; privat</li>
-        </ul>
+        <dl class="hero-meta">
+          <div><dt data-i18n="hero.metaLoc">Ort</dt><dd data-i18n="loc">Kyrkslätt</dd></div>
+          <div><dt data-i18n="hero.metaFounded">Grundat</dt><dd>2026</dd></div>
+          <div><dt data-i18n="hero.metaFor">Kunder</dt><dd data-i18n="hero.metaForVal">Företag &amp; privat</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -193,11 +187,25 @@
           <p class="eyebrow reveal"><span class="eyebrow-num" aria-hidden="true">01</span><span data-i18n="about.eyebrow">Om oss</span></p>
           <h2 id="about-title" class="reveal" data-i18n="about.title">En verkstad med gammaldags noggrannhet</h2>
           <p class="lead reveal" data-i18n="about.text">Maxmet är en metallverkstad i Kyrkslätt. Vi arbetar för både företag och privatpersoner – en enkel konsol får samma omsorg som ett helt trappräcke.</p>
-          <ul class="facts reveal">
-            <li><h3 data-i18n="about.t1.title">Lokalt</h3><p data-i18n="about.t1.text">Du pratar direkt med den som gör jobbet.</p></li>
-            <li><h3 data-i18n="about.t2.title">Skräddarsytt</h3><p data-i18n="about.t2.text">Efter dina mått och ritningar – eller vi tar fram lösningen.</p></li>
-            <li><h3 data-i18n="about.t3.title">Pålitligt</h3><p data-i18n="about.t3.text">Tydlig offert, överenskommen tidtabell.</p></li>
-          </ul>
+          <div class="about-cols">
+            <div class="reveal">
+              <h3 class="minor-head" data-i18n="about.specHead">Specialisering</h3>
+              <dl class="spec">
+                <div><dt data-i18n="about.spec1.k">Material</dt><dd data-i18n="about.spec1.v">Stål, rostfritt och aluminium</dd></div>
+                <div><dt data-i18n="about.spec2.k">Svetsning</dt><dd data-i18n="about.spec2.v">MIG/MAG och TIG</dd></div>
+                <div><dt data-i18n="about.spec3.k">Bearbetning</dt><dd data-i18n="about.spec3.v">Kapning, bockning och montering</dd></div>
+                <div><dt data-i18n="about.spec4.k">Område</dt><dd data-i18n="about.spec4.v">Kyrkslätt med omnejd</dd></div>
+              </dl>
+            </div>
+            <div class="reveal">
+              <h3 class="minor-head" data-i18n="about.approachHead">Arbetssätt</h3>
+              <ol class="facts">
+                <li><h4 data-i18n="about.t1.title">Direkt kontakt</h4><p data-i18n="about.t1.text">Du pratar med den som gör jobbet.</p></li>
+                <li><h4 data-i18n="about.t2.title">Skräddarsytt</h4><p data-i18n="about.t2.text">Efter dina mått och ritningar – eller så tar vi fram lösningen tillsammans.</p></li>
+                <li><h4 data-i18n="about.t3.title">Tydligt</h4><p data-i18n="about.t3.text">Offert med pris och överenskommen tidtabell innan vi börjar.</p></li>
+              </ol>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -214,28 +222,28 @@
         <!-- Each row opens the quote form with the service pre-filled -->
         <ul class="service-list">
           <li class="reveal"><a class="service" href="#contact" data-quote data-service="services.custom.title">
-            <svg class="icon service-icon" aria-hidden="true"><use href="#i-custom"/></svg>
-            <span class="service-body"><span class="service-title" data-i18n="services.custom.title">Specialtillverkning</span><span class="service-text" data-i18n="services.custom.text">Unika delar och konstruktioner enligt ritning, mått eller idé.</span></span>
+            <span class="service-num" aria-hidden="true">01</span>
+            <span class="service-body"><span class="service-title" data-i18n="services.custom.title">Specialtillverkning</span><span class="service-text" data-i18n="services.custom.text">Unika metalldelar och konstruktioner enligt ritning, mått eller idé.</span></span>
             <svg class="icon service-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></li>
           <li class="reveal"><a class="service" href="#contact" data-quote data-service="services.welding.title">
-            <svg class="icon service-icon" aria-hidden="true"><use href="#i-weld"/></svg>
-            <span class="service-body"><span class="service-title" data-i18n="services.welding.title">Svetsning</span><span class="service-text" data-i18n="services.welding.text">MIG/MAG och TIG i stål, rostfritt och aluminium.</span></span>
+            <span class="service-num" aria-hidden="true">02</span>
+            <span class="service-body"><span class="service-title" data-i18n="services.welding.title">Svetsning</span><span class="service-text" data-i18n="services.welding.text">MIG/MAG- och TIG-svetsning i stål, rostfritt och aluminium.</span></span>
             <svg class="icon service-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></li>
           <li class="reveal"><a class="service" href="#contact" data-quote data-service="services.sheet.title">
-            <svg class="icon service-icon" aria-hidden="true"><use href="#i-sheet"/></svg>
+            <span class="service-num" aria-hidden="true">03</span>
             <span class="service-body"><span class="service-title" data-i18n="services.sheet.title">Plåtarbeten</span><span class="service-text" data-i18n="services.sheet.text">Kapning, bockning och montering av plåtdetaljer.</span></span>
             <svg class="icon service-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></li>
           <li class="reveal"><a class="service" href="#contact" data-quote data-service="services.railings.title">
-            <svg class="icon service-icon" aria-hidden="true"><use href="#i-stairs"/></svg>
-            <span class="service-body"><span class="service-title" data-i18n="services.railings.title">Räcken och trappor</span><span class="service-text" data-i18n="services.railings.text">För hem, gård och fastighet.</span></span>
+            <span class="service-num" aria-hidden="true">04</span>
+            <span class="service-body"><span class="service-title" data-i18n="services.railings.title">Räcken och trappor</span><span class="service-text" data-i18n="services.railings.text">Räcken, trappor och plattformar för hem, gård och fastighet.</span></span>
             <svg class="icon service-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></li>
           <li class="reveal"><a class="service" href="#contact" data-quote data-service="services.repairs.title">
-            <svg class="icon service-icon" aria-hidden="true"><use href="#i-wrench"/></svg>
-            <span class="service-body"><span class="service-title" data-i18n="services.repairs.title">Reparationer</span><span class="service-text" data-i18n="services.repairs.text">Vi lagar, förstärker och bygger om.</span></span>
+            <span class="service-num" aria-hidden="true">05</span>
+            <span class="service-body"><span class="service-title" data-i18n="services.repairs.title">Reparationer</span><span class="service-text" data-i18n="services.repairs.text">Vi lagar, förstärker och bygger om metallkonstruktioner och utrustning.</span></span>
             <svg class="icon service-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></li>
           <li class="reveal"><a class="service" href="#contact" data-quote data-service="services.batch.title">
-            <svg class="icon service-icon" aria-hidden="true"><use href="#i-batch"/></svg>
-            <span class="service-body"><span class="service-title" data-i18n="services.batch.title">Småserier</span><span class="service-text" data-i18n="services.batch.text">Jämn kvalitet i små och medelstora serier.</span></span>
+            <span class="service-num" aria-hidden="true">06</span>
+            <span class="service-body"><span class="service-title" data-i18n="services.batch.title">Småserier</span><span class="service-text" data-i18n="services.batch.text">Jämn kvalitet i små och medelstora serier av samma detalj.</span></span>
             <svg class="icon service-go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a></li>
         </ul>
       </div>
@@ -244,17 +252,18 @@
     <!-- ============ GALLERY ============ -->
     <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
-        <header class="section-head section-head-row">
-          <div>
+        <header class="section-head">
             <p class="eyebrow reveal"><span class="eyebrow-num" aria-hidden="true">03</span><span data-i18n="gallery.eyebrow">Galleri</span></p>
             <h2 id="gallery-title" class="reveal" data-i18n="gallery.title">Från verkstadsgolvet</h2>
-          </div>
-          <p class="section-note gallery-hint" aria-hidden="true" data-i18n="gallery.hint">Svep för fler</p>
         </header>
       </div>
-      <!-- Filled from js/images.js → gallery (first 6 shown, rest behind "Visa fler") -->
+      <!-- Filled from js/images.js → gallery. Phones: swipe row with every photo. Desktop: first 6 in the grid, the rest behind "Visa fler". -->
       <div class="gallery-wrap container">
         <ul class="gallery-grid" id="gallery-grid"></ul>
+        <div class="gallery-foot" aria-hidden="true">
+          <div class="gallery-progress"><span></span></div>
+          <p class="gallery-hint" data-i18n="gallery.hint">Svep för fler</p>
+        </div>
         <button class="btn btn-ghost gallery-more" type="button" id="gallery-more" hidden><span data-i18n="gallery.more">Visa fler bilder</span> <span class="gallery-more-count"></span></button>
       </div>
     </section>
@@ -374,6 +383,7 @@
           TODO: connect the form.
           Option A – Formspree: create a form at formspree.io and replace YOUR_FORM_ID below.
           Option B – Cloudflare Worker: point action to e.g. /api/quote.
+          File uploads are not offered: there is no backend that can receive files yet.
           While the action still contains YOUR_FORM_ID, sending opens the visitor's email app
           with the message filled in (to info@maxmet.fi) instead.
         -->
@@ -384,6 +394,10 @@
             <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required>
           </div>
           <div class="field">
+            <label for="f-org"><span data-i18n="form.company">Företag</span> <span class="opt">(<span data-i18n="form.optional">valfritt</span>)</span></label>
+            <input id="f-org" name="company" type="text" autocomplete="organization" enterkeyhint="next">
+          </div>
+          <div class="field">
             <label for="f-email"><span data-i18n="form.email">E-post</span> <span class="req" aria-hidden="true">*</span></label>
             <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" required>
           </div>
@@ -392,13 +406,28 @@
             <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
           </div>
           <div class="field">
+            <label for="f-type"><span data-i18n="form.type">Typ av projekt</span></label>
+            <div class="select">
+              <select id="f-type" name="project_type">
+                <option value="" data-i18n="form.typePh">Välj…</option>
+                <option data-i18n="services.custom.title">Specialtillverkning</option>
+                <option data-i18n="services.welding.title">Svetsning</option>
+                <option data-i18n="services.sheet.title">Plåtarbeten</option>
+                <option data-i18n="services.railings.title">Räcken och trappor</option>
+                <option data-i18n="services.repairs.title">Reparationer</option>
+                <option data-i18n="services.batch.title">Småserier</option>
+                <option data-i18n="form.typeOther">Annat</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
             <label for="f-message"><span data-i18n="form.message">Meddelande</span> <span class="req" aria-hidden="true">*</span></label>
             <textarea id="f-message" name="message" rows="5" required placeholder="Mått, material, antal och önskad tidtabell hjälper oss." data-i18n-attr="placeholder:form.messagePh"></textarea>
           </div>
           <!-- Spam honeypot: leave empty -->
           <div class="hp" aria-hidden="true">
-            <label for="f-company">Company</label>
-            <input id="f-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+            <label for="f-hp">Leave empty</label>
+            <input id="f-hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
           </div>
           <input type="hidden" name="language" value="sv">
           <p class="form-status" role="alert"></p>
