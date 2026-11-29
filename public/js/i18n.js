@@ -21,7 +21,6 @@ window.MAXMET_I18N = {
     "nav.lang": "Språk",
     "call.us": "Ring oss",
     "call.short": "Ring",
-    "call.or": "eller ring",
     "loc": "Kyrkslätt",
 
     "hero.eyebrow": "Metallverkstad · Kyrkslätt",
@@ -130,7 +129,6 @@ window.MAXMET_I18N = {
     "nav.lang": "Kieli",
     "call.us": "Soita meille",
     "call.short": "Soita",
-    "call.or": "tai soita",
     "loc": "Kirkkonummi",
 
     "hero.eyebrow": "Metallipaja · Kirkkonummi",
