@@ -6,7 +6,8 @@
 
   var IMAGES = window.MAXMET_IMAGES || {};
   var I18N = window.MAXMET_I18N || {};
-  var LANGS = ['sv', 'fi', 'en'];
+  var LANGS = ['sv', 'fi'];
+  var SITE_URL = 'https://maxmet.fi/'; // TODO: real domain (same as in index.html)
   var DEFAULT_LANG = 'sv';
   var CARD_WIDTHS = [400, 600, 800, 1200];
   var GALLERY_WIDTHS = [300, 450, 600, 900];
@@ -191,19 +192,25 @@
       });
     });
     document.title = t('meta.title');
-    var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', t('meta.description'));
+    setMeta('meta[name="description"]', 'content', t('meta.description'));
+    // Each language has its own URL (sv = /, fi = /?lang=fi) – keep canonical + Open Graph in step with hreflang
+    var pageUrl = lang === DEFAULT_LANG ? SITE_URL : SITE_URL + '?lang=' + lang;
+    setMeta('link[rel="canonical"]', 'href', pageUrl);
+    setMeta('meta[property="og:url"]', 'content', pageUrl);
+    setMeta('meta[property="og:title"]', 'content', t('meta.title'));
+    setMeta('meta[property="og:description"]', 'content', t('meta.description'));
+    setMeta('meta[property="og:locale"]', 'content', t('meta.ogLocale'));
+    setMeta('meta[property="og:locale:alternate"]', 'content', t(lang === 'fi' ? 'meta.ogLocaleSv' : 'meta.ogLocaleFi'));
 
     // Image alt texts
     document.querySelectorAll('img').forEach(function (img) { if (img._cfg) img.alt = altOf(img._cfg); });
     updateGalleryLabels();
     if (lb && lb.open) showSlide(current);
 
-    document.querySelectorAll('.lang-switch button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    document.querySelectorAll('.lang-switch [data-lang]').forEach(function (a) {
+      if (a.getAttribute('data-lang') === lang) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
     });
-    var sel = document.querySelector('.lang-select');
-    if (sel) sel.value = lang;
     var hidden = document.querySelector('#quote-form input[name="language"]');
     if (hidden) hidden.value = lang;
 
@@ -217,6 +224,11 @@
     }
   }
 
+  function setMeta(sel, attr, val) {
+    var el = document.querySelector(sel);
+    if (el && val != null) el.setAttribute(attr, val);
+  }
+
   function initialLang() {
     try {
       var q = new URLSearchParams(location.search).get('lang');
@@ -226,6 +238,9 @@
       var s = localStorage.getItem('maxmet-lang');
       if (s && LANGS.indexOf(s) > -1) return s;
     } catch (e) { /* ignore */ }
+    // First visit: Finnish browsers get Finnish, everyone else Swedish
+    var nl = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    if (/^fi\b/i.test(nl)) return 'fi';
     return DEFAULT_LANG;
   }
 
@@ -259,11 +274,12 @@
     });
     window.matchMedia('(min-width: 1200px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
 
-    document.querySelectorAll('.lang-switch button').forEach(function (b) {
-      b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang'), true); });
+    document.querySelectorAll('.lang-switch [data-lang]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        applyLang(a.getAttribute('data-lang'), true);
+      });
     });
-    var sel = document.querySelector('.lang-select');
-    if (sel) sel.addEventListener('change', function () { applyLang(sel.value, true); });
 
     // Highlight current section in nav
     if ('IntersectionObserver' in window) {

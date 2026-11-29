@@ -1,15 +1,15 @@
 # Maxmet – website
 
-A one-page static site for Maxmet Ab / Maxmet Oy / Maxmet Ltd (metal workshop in Luoma, Kirkkonummi).
+A one-page static site for Maxmet Ab / Maxmet Oy (metal workshop in Kyrkslätt / Kirkkonummi), in Swedish and Finnish.
 It is plain HTML, CSS and JS with no build step and no framework.
 
 ```
 public/                ← THE WEBSITE (this folder is what Cloudflare publishes)
   index.html           all markup (Swedish text is written in directly, so it works without JS and gets indexed)
-  404.html             "page not found" page (SV/FI/EN)
+  404.html             "page not found" page (SV/FI)
   css/style.css        all styles (mobile-first)
-  js/images.js         ← EVERY PHOTO: slot, URL, alt text in SV/FI/EN
-  js/i18n.js           ← ALL TEXT in Swedish, Finnish and English
+  js/images.js         ← EVERY PHOTO: slot, URL, alt text in SV/FI
+  js/i18n.js           ← ALL TEXT in Swedish and Finnish
   js/main.js           language switch, image slots, gallery + lightbox, form, sticky call bar, scroll fade-ins
   _headers             Cloudflare headers (security + caching)
   robots.txt, sitemap.xml, favicon.svg
@@ -70,49 +70,46 @@ npm run deploy
 Go to **Worker → Settings → Domains & Routes → Add → Custom domain**, e.g. `maxmet.fi` and `www.maxmet.fi`. Then replace the `https://maxmet.fi/` placeholders (see the table below) with the real domain.
 
 ### What Cloudflare will do (checked locally with `wrangler dev`)
-- `/` serves the site. `/index.html` redirects to `/`, and `?lang=fi` / `?lang=en` work.
+- `/` serves the site. `/index.html` redirects to `/`, and `?lang=fi` works.
 - Unknown URLs return a real **404** with the branded `404.html` page (`not_found_handling: "404-page"`), which is marked noindex.
 - Security headers are added to every page: HSTS, nosniff, frame protection, Referrer-Policy, Permissions-Policy.
 - CSS/JS are cached for 10 minutes. The file names have no version, so a short cache means changes show up right after a deploy.
 - `README.md`, `wrangler.jsonc` and `package.json` are **not** published, because only `public/` is.
 
-## Things to fill in before launch (search for `TODO`)
+## Company and contact details (confirmed)
+
+| | |
+|---|---|
+| Company | Maxmet Ab (Finnish pages: Maxmet Oy) – Aktiebolag / Osakeyhtiö |
+| FO-nummer / Y-tunnus | 3663632-6 |
+| Location | Kyrkslätt / Kirkkonummi (municipality only – **never publish a street address**) |
+| Founded | 2026 |
+| Contact person | Niko Salmbal |
+| Phone | 040 738 8640 (`tel:+358407388640`) |
+| Email | info@maxmet.fi |
+
+They appear in `public/index.html` (header, hero, contact section, footer, JSON-LD), `public/404.html` (phone) and `public/js/i18n.js` (company name, company form, location label). To change the phone number everywhere:
+
+```bash
+grep -rn "358407388640\|040 738 8640" public/
+```
+
+## Still to fill in before launch (search for `TODO`)
 
 | What | Where |
 |---|---|
-| Phone number (`+358 00 000 0000`) | `public/index.html` (10 places) + `public/404.html` (1), all listed in the next section |
-| Email address (`info@maxmet.fi` is a placeholder) | `public/index.html` (contact + footer + JSON-LD) |
-| Y-tunnus / FO-nummer (`0000000-0`) | `public/index.html` footer, and optionally the JSON-LD |
-| Contact person name and role | `public/js/i18n.js` → `contact.personName` (in all 3 languages), plus the Swedish fallback in `public/index.html` |
 | Final service list | the services section in `public/index.html` + `services.*` keys in `public/js/i18n.js` |
 | Form endpoint | `public/index.html` → `<form action="https://formspree.io/f/YOUR_FORM_ID">` |
-| Domain (`https://maxmet.fi/` placeholder) | `public/index.html` head (canonical, hreflang, og:url, JSON-LD), `public/robots.txt`, `public/sitemap.xml` |
+| Domain (`https://maxmet.fi/` placeholder) | `public/index.html` head (canonical, hreflang, og:url, JSON-LD), `public/js/main.js` (`SITE_URL`), `public/robots.txt`, `public/sitemap.xml` |
+| Photos | `public/js/images.js` (`TEMP` lines) and `og:image` in `public/index.html` |
 
-### Phone number – every place it appears
+## Languages
 
-The placeholder is `+358 00 000 0000`. Links use `tel:+358000000000` (no spaces). Every place is marked with a `TODO phone` comment in `public/index.html`:
+The site is in **Swedish (default, `/`) and Finnish (`/?lang=fi`)** only.
 
-| # | Where | What to change |
-|---|---|---|
-| 1 | `<head>` JSON-LD → `"telephone"` | `+358401234567` format |
-| 2 | Header, desktop: number link next to "Begär offert" (`.nav-phone`) | `href` + visible number |
-| 3 | Header, mobile: round phone button (`.header-call`) | `href` + `data-number` (number shown on tablets) |
-| 4 | Mobile menu, bottom: "Ring direkt" button | `href` |
-| 5 | Hero: "Ring oss" button | `href` |
-| 6 | Contact list: Telefon | `href` + visible number |
-| 7 | Contact: "Ring direkt" button | `href` |
-| 8 | Footer | `href` + visible number |
-| 9 | Sticky call bar (phones): "Ring" button | `href` |
-| 10 | HTML comment above the header | the note itself |
-| 11 | `public/404.html`: phone button | `href` + visible number |
-
-To find them all at once:
-
-```bash
-grep -rn "358000000000\|00 000 0000" public/
-```
-
-Find and replace both strings across the file and you're done.
+- The FI | SV switch sits in the header on every screen size. The links work without JavaScript; with JavaScript the page switches in place and remembers the choice.
+- On a first visit, browsers set to Finnish get Finnish; everyone else gets Swedish.
+- `<html lang>`, the title, the meta description, `canonical`, `og:url` and `og:locale` follow the language shown, so they match the `hreflang` tags in `index.html` and `sitemap.xml`.
 
 ### Form
 - **Formspree:** create a form, then replace `YOUR_FORM_ID`. The form already sends via `fetch` and shows success and error messages in the current language.
@@ -128,7 +125,7 @@ Open `public/js/images.js` and change the `src` of a slot. Each `// TEMP` line m
 - If an important part of a photo gets cropped away, add `position: "50% 30%"` to that slot (horizontal %, vertical %).
 - The gallery takes any number of photos. Add or remove entries in the `gallery` array.
 - Recommended size for local photos: about 2000 px wide for the hero and 1200–1600 px for the rest. Save as JPG or WebP at roughly 75–80 % quality.
-- Remember to update the alt text (`sv`, `fi`, `en`).
+- Remember to update the alt text (`sv`, `fi`).
 - Also replace the share image (`og:image`) in `public/index.html` with a 1200×630 photo.
 
 ## Call options

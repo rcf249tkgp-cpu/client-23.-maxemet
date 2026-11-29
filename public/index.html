@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Maxmet Ab – Metallarbeten och svetsning i Kyrkslätt</title>
-  <meta name="description" content="Maxmet är en ny metallverkstad i Luoma, Kyrkslätt. Specialtillverkning, svetsning, plåtarbeten, räcken och trappor, reparationer och småserier. Begär offert.">
+  <meta name="description" content="Maxmet är en ny metallverkstad i Kyrkslätt. Specialtillverkning, svetsning, plåtarbeten, räcken och trappor, reparationer och småserier. Begär offert.">
   <meta name="theme-color" content="#121417">
   <!-- TODO: replace https://maxmet.fi/ with the real domain (also in sitemap.xml, robots.txt and the JSON-LD below) -->
+  <!-- canonical, og:url and og:locale are switched to the ?lang=fi URL by js/main.js when Finnish is shown -->
   <link rel="canonical" href="https://maxmet.fi/">
-  <link rel="alternate" hreflang="sv" href="https://maxmet.fi/?lang=sv">
+  <link rel="alternate" hreflang="sv" href="https://maxmet.fi/">
   <link rel="alternate" hreflang="fi" href="https://maxmet.fi/?lang=fi">
-  <link rel="alternate" hreflang="en" href="https://maxmet.fi/?lang=en">
   <link rel="alternate" hreflang="x-default" href="https://maxmet.fi/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
@@ -18,11 +18,10 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Maxmet">
   <meta property="og:title" content="Maxmet Ab – Metallarbeten och svetsning i Kyrkslätt">
-  <meta property="og:description" content="Ny metallverkstad i Luoma, Kyrkslätt. Specialtillverkning, svetsning, plåtarbeten, räcken och trappor.">
+  <meta property="og:description" content="Ny metallverkstad i Kyrkslätt. Specialtillverkning, svetsning, plåtarbeten, räcken och trappor.">
   <meta property="og:url" content="https://maxmet.fi/">
   <meta property="og:locale" content="sv_FI">
   <meta property="og:locale:alternate" content="fi_FI">
-  <meta property="og:locale:alternate" content="en_GB">
   <!-- TEMP: share image – replace with the client's own photo (1200×630) -->
   <meta property="og:image" content="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&h=630&q=80">
   <meta property="og:image:width" content="1200">
@@ -36,23 +35,30 @@
     "@type": "LocalBusiness",
     "@id": "https://maxmet.fi/#business",
     "name": "Maxmet Ab",
-    "alternateName": ["Maxmet Oy", "Maxmet Ltd", "Maxmet"],
+    "legalName": "Maxmet Ab",
+    "alternateName": ["Maxmet Oy", "Maxmet"],
+    "taxID": "3663632-6",
+    "identifier": {"@type": "PropertyValue", "propertyID": "Y-tunnus / FO-nummer", "value": "3663632-6"},
     "description": "Metallverkstad i Kyrkslätt: specialtillverkning, svetsning, plåtarbeten, räcken och trappor, reparationer och småserier.",
     "url": "https://maxmet.fi/",
     "image": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&h=630&q=80",
-    "telephone": "+358000000000",
+    "telephone": "+358407388640",
     "email": "info@maxmet.fi",
-    "foundingDate": "2026-10",
+    "foundingDate": "2026",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Harjulavägen 57",
-      "postalCode": "02440",
-      "addressLocality": "Luoma",
-      "addressRegion": "Kyrkslätt",
+      "addressLocality": "Kyrkslätt",
       "addressCountry": "FI"
     },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+358407388640",
+      "email": "info@maxmet.fi",
+      "availableLanguage": ["sv", "fi"]
+    },
     "areaServed": ["Kyrkslätt", "Kirkkonummi", "Esbo", "Espoo", "Uusimaa"],
-    "knowsLanguage": ["sv", "fi", "en"],
+    "knowsLanguage": ["sv", "fi"],
     "makesOffer": [
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Specialtillverkning i metall"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Svetsning"}},
@@ -63,7 +69,6 @@
     ]
   }
   </script>
-  <!-- TODO phone + TODO JSON-LD: set real "telephone", "email" and add "vatID"/"taxID" (Y-tunnus) once known -->
 
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -122,7 +127,6 @@
   </svg>
 
   <!-- ============ HEADER ============ -->
-  <!-- PHONE: every tel: link uses the placeholder +358 00 000 0000 (href tel:+358000000000). TODO: replace all – see README -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a class="logo" href="#top" aria-label="Maxmet">
@@ -139,33 +143,22 @@
           <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
         </ul>
         <div class="nav-actions">
-          <!-- TODO phone -->
-          <a class="nav-phone" href="tel:+358000000000"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="nav-phone-num">+358 00 000 0000</span><span class="nav-phone-label" data-i18n="call.direct">Ring direkt</span></a>
+          <a class="nav-phone" href="tel:+358407388640"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="nav-phone-num">040 738 8640</span><span class="nav-phone-label" data-i18n="call.direct">Ring direkt</span></a>
           <a class="btn btn-primary btn-sm nav-cta" href="#contact" data-i18n="nav.cta">Begär offert</a>
         </div>
         <div class="nav-mobile-actions">
-          <!-- TODO phone -->
-          <a class="btn btn-outline btn-block" href="tel:+358000000000"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="call.direct">Ring direkt</span></a>
+          <a class="btn btn-outline btn-block" href="tel:+358407388640"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="call.direct">Ring direkt</span></a>
           <a class="btn btn-primary btn-block" href="#contact" data-i18n="nav.cta">Begär offert</a>
         </div>
       </nav>
 
       <div class="header-tools">
-        <div class="lang-switch" role="group" aria-label="Välj språk" data-i18n-attr="aria-label:nav.lang">
-          <button type="button" data-lang="sv" aria-pressed="true" lang="sv">SV</button>
-          <button type="button" data-lang="fi" aria-pressed="false" lang="fi">FI</button>
-          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        <!-- Language switch (FI / SV). Plain links so it also works without JS; main.js switches in place. -->
+        <div class="lang-switch" role="group" aria-label="Välj språk / Valitse kieli">
+          <a href="?lang=fi" hreflang="fi" lang="fi" data-lang="fi" title="Suomeksi">FI</a>
+          <a href="./" hreflang="sv" lang="sv" data-lang="sv" title="På svenska" aria-current="true">SV</a>
         </div>
-        <label class="lang-select-wrap">
-          <span class="sr-only" data-i18n="nav.lang">Välj språk</span>
-          <select class="lang-select">
-            <option value="sv" lang="sv">SV</option>
-            <option value="fi" lang="fi">FI</option>
-            <option value="en" lang="en">EN</option>
-          </select>
-        </label>
-        <!-- TODO phone -->
-        <a class="header-call" href="tel:+358000000000" data-number="+358 00 000 0000" aria-label="Ring oss" data-i18n-attr="aria-label:call.us"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+        <a class="header-call" href="tel:+358407388640" data-number="040 738 8640" aria-label="Ring oss" data-i18n-attr="aria-label:call.us"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="sr-only" data-i18n="nav.menu">Meny</span>
           <span class="menu-bars" aria-hidden="true"></span>
@@ -184,14 +177,13 @@
         <h1 id="hero-title" data-i18n="hero.title">Precisionsarbete i metall från Kyrkslätt</h1>
         <p class="hero-lead" data-i18n="hero.lead">Vi tillverkar, svetsar och bearbetar metall efter dina behov – från enstaka specialdelar till räcken, trappor och små serier.</p>
         <div class="hero-actions">
-          <!-- TODO phone -->
-          <a class="btn btn-primary" href="tel:+358000000000"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="call.us">Ring oss</span></a>
+          <a class="btn btn-primary" href="tel:+358407388640"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="call.us">Ring oss</span></a>
           <a class="btn btn-outline" href="#contact"><span data-i18n="hero.cta1">Begär offert</span><svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
       <div class="hero-meta">
         <ul class="container">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="hero.meta1">Luoma, Kyrkslätt</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="hero.meta1">Kyrkslätt / Kirkkonummi</span></li>
           <li><span data-i18n="hero.meta2">Grundat 2026</span></li>
           <li><span data-i18n="hero.meta3">För företag och privatpersoner</span></li>
         </ul>
@@ -205,7 +197,7 @@
         <div class="about-body">
           <p class="eyebrow reveal" data-i18n="about.eyebrow">Om oss</p>
           <h2 id="about-title" class="reveal" data-i18n="about.title">En ny verkstad med gammaldags noggrannhet</h2>
-          <p class="lead reveal" data-i18n="about.text">Maxmet är en nygrundad metallverkstad i Luoma, Kyrkslätt. Vi tar oss an projekt för både företag och privatpersoner och lägger lika stor omsorg på en enkel konsol som på ett helt trappräcke. Kort väg, rak kommunikation och arbete som håller – det är vad vi lovar.</p>
+          <p class="lead reveal" data-i18n="about.text">Maxmet är en nygrundad metallverkstad i Kyrkslätt. Vi tar oss an projekt för både företag och privatpersoner och lägger lika stor omsorg på en enkel konsol som på ett helt trappräcke. Kort väg, rak kommunikation och arbete som håller – det är vad vi lovar.</p>
           <ul class="trust">
             <li class="reveal">
               <span class="trust-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
@@ -357,48 +349,35 @@
               <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
               <div>
                 <span class="contact-label" data-i18n="contact.phone">Telefon</span>
-                <!-- TODO phone (href without spaces) -->
-                <a href="tel:+358000000000">+358 00 000 0000</a>
+                <a href="tel:+358407388640">040 738 8640</a>
               </div>
             </li>
             <li>
               <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
               <div>
                 <span class="contact-label" data-i18n="contact.email">E-post</span>
-                <!-- TODO: real email address -->
                 <a href="mailto:info@maxmet.fi">info@maxmet.fi</a>
               </div>
             </li>
             <li>
               <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
               <div>
-                <span class="contact-label" data-i18n="contact.address">Adress</span>
-                <address>Harjulavägen 57<br>02440 Luoma (Kyrkslätt / Kirkkonummi)</address>
+                <span class="contact-label" data-i18n="contact.location">Ort</span>
+                <span class="contact-value">Kyrkslätt / Kirkkonummi</span>
               </div>
             </li>
             <li>
               <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></span>
               <div>
                 <span class="contact-label" data-i18n="contact.person">Kontaktperson</span>
-                <!-- TODO: contact person name and role (edit in js/i18n.js → contact.personName, all 3 languages) -->
-                <span data-i18n="contact.personName">Förnamn Efternamn, verkställande direktör</span>
+                <span class="contact-value">Niko Salmbal</span>
               </div>
             </li>
           </ul>
 
           <div class="contact-actions reveal">
-            <!-- TODO phone -->
-            <a class="btn btn-primary" href="tel:+358000000000"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="call.direct">Ring direkt</span></a>
+              <a class="btn btn-primary" href="tel:+358407388640"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="call.direct">Ring direkt</span></a>
             <a class="btn btn-outline" href="mailto:info@maxmet.fi"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="contact.sendEmail">Skicka e-post</span></a>
-          </div>
-
-          <div class="map frame reveal">
-            <iframe
-              title="Karta: Harjulavägen 57, 02440 Luoma"
-              data-i18n-attr="title:contact.mapTitle"
-              src="https://www.google.com/maps?q=Harjulav%C3%A4gen+57,+02440+Luoma,+Finland&z=14&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
 
@@ -453,17 +432,15 @@
           <span class="logo-mark" aria-hidden="true"></span>
           <span class="logo-text">MAXMET</span>
         </a>
-        <p class="footer-names">Maxmet Ab · Maxmet Oy · Maxmet Ltd</p>
+        <p class="footer-names"><span data-i18n="footer.company">Maxmet Ab</span> · <span data-i18n="footer.form">Aktiebolag</span></p>
       </div>
       <div class="footer-info">
-        <!-- TODO: real Y-tunnus / FO-nummer -->
-        <p><span data-i18n="footer.idLabel">FO-nummer</span>: 0000000-0</p>
-        <p>Harjulavägen 57, 02440 Luoma, Finland</p>
-        <!-- TODO phone -->
-        <p><a href="tel:+358000000000">+358 00 000 0000</a> · <a href="mailto:info@maxmet.fi">info@maxmet.fi</a></p>
+        <p><span data-i18n="footer.idLabel">FO-nummer</span>: 3663632-6</p>
+        <p>Kyrkslätt / Kirkkonummi</p>
+        <p>Niko Salmbal · <a href="tel:+358407388640">040 738 8640</a> · <a href="mailto:info@maxmet.fi">info@maxmet.fi</a></p>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Maxmet Ab. <span data-i18n="footer.rights">Alla rättigheter förbehållna.</span></p>
+        <p>© 2026 <span data-i18n="footer.company">Maxmet Ab</span>. <span data-i18n="footer.rights">Alla rättigheter förbehållna.</span></p>
         <a href="#top" data-i18n="footer.top">Till början</a>
       </div>
     </div>
@@ -471,8 +448,7 @@
 
   <!-- ============ STICKY CALL BAR (mobile only) ============ -->
   <div class="callbar" id="callbar" aria-hidden="true">
-    <!-- TODO phone -->
-    <a class="btn btn-outline" href="tel:+358000000000" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="call.short">Ring</span></a>
+    <a class="btn btn-outline" href="tel:+358407388640" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="call.short">Ring</span></a>
     <a class="btn btn-primary" href="#contact" tabindex="-1" data-i18n="nav.cta">Begär offert</a>
   </div>
 
