@@ -11,6 +11,8 @@
    - Every frame has a fixed aspect ratio and uses object-fit: cover, so any
      size or orientation works (phone photos too).
    - The gallery adapts to any number of entries: add or remove lines freely.
+     The first 6 are shown; the rest appear behind a "Visa fler" button.
+     Put the best photos first – photo 1 is shown largest on desktop.
 
    Search for "TEMP" to find every temporary stock photo that should be
    replaced with the client's own photos.
@@ -36,57 +38,6 @@ window.MAXMET_IMAGES = {
     }
   },
 
-  services: {
-    custom: {
-      // TEMP – Unsplash stock photo
-      src: "https://images.unsplash.com/photo-1769152683420-f4eff91cb30b",
-      alt: {
-        sv: "Specialtillverkade metalldelar på en ritning",
-        fi: "Mittatilauksena valmistettuja metalliosia piirustuksen päällä"
-      }
-    },
-    welding: {
-      // TEMP – Unsplash stock photo
-      src: "https://images.unsplash.com/photo-1455165814004-1126a7199f9b",
-      alt: {
-        sv: "Närbild på svetsning med gnistor",
-        fi: "Lähikuva hitsauksesta ja kipinöistä"
-      }
-    },
-    sheet: {
-      // TEMP – Unsplash stock photo
-      src: "https://images.unsplash.com/photo-1738162837340-da3e7a323a09",
-      alt: {
-        sv: "Plåt bockas i en kantpress",
-        fi: "Ohutlevyä särmätään särmäyspuristimella"
-      }
-    },
-    railings: {
-      // TEMP – Unsplash stock photo
-      src: "https://images.unsplash.com/photo-1618446911412-e93bd7f24bf5",
-      alt: {
-        sv: "Ståltrappa med räcken",
-        fi: "Teräsportaat kaiteineen"
-      }
-    },
-    repairs: {
-      // TEMP – Unsplash stock photo
-      src: "https://images.unsplash.com/photo-1564182998523-6923112e7d6b",
-      alt: {
-        sv: "Vinkelslip bearbetar en stålbalk",
-        fi: "Kulmahiomakone työstää teräspalkkia"
-      }
-    },
-    batch: {
-      // TEMP – Unsplash stock photo
-      src: "https://images.unsplash.com/photo-1701788607416-f1b5dd5a09ec",
-      alt: {
-        sv: "Serie av perforerade metallvinklar",
-        fi: "Sarja rei'itettyjä metallikulmia"
-      }
-    }
-  },
-
   gallery: [
     {
       // TEMP – Unsplash stock photo
@@ -97,6 +48,14 @@ window.MAXMET_IMAGES = {
       }
     },
     {
+    // TEMP – Unsplash stock photo
+    src: "https://images.unsplash.com/photo-1769152683420-f4eff91cb30b",
+    alt: {
+      sv: "Specialtillverkade metalldelar på en ritning",
+      fi: "Mittatilauksena valmistettuja metalliosia piirustuksen päällä"
+    }
+  },
+    {
       // TEMP – Unsplash stock photo
       src: "https://images.unsplash.com/photo-1735494033576-9c882e80504c",
       alt: {
@@ -104,6 +63,14 @@ window.MAXMET_IMAGES = {
         fi: "Teräslevyn laserleikkausta"
       }
     },
+    {
+    // TEMP – Unsplash stock photo
+    src: "https://images.unsplash.com/photo-1455165814004-1126a7199f9b",
+    alt: {
+      sv: "Närbild på svetsning med gnistor",
+      fi: "Lähikuva hitsauksesta ja kipinöistä"
+    }
+  },
     {
       // TEMP – Unsplash stock photo
       src: "https://images.unsplash.com/photo-1599336840830-b80b7f9ade79",
@@ -113,6 +80,14 @@ window.MAXMET_IMAGES = {
       }
     },
     {
+    // TEMP – Unsplash stock photo
+    src: "https://images.unsplash.com/photo-1738162837340-da3e7a323a09",
+    alt: {
+      sv: "Plåt bockas i en kantpress",
+      fi: "Ohutlevyä särmätään särmäyspuristimella"
+    }
+  },
+    {
       // TEMP – Unsplash stock photo
       src: "https://images.unsplash.com/photo-1562052579-b30d05e1ec93",
       alt: {
@@ -120,6 +95,14 @@ window.MAXMET_IMAGES = {
         fi: "Metallitangon poraus"
       }
     },
+    {
+    // TEMP – Unsplash stock photo
+    src: "https://images.unsplash.com/photo-1618446911412-e93bd7f24bf5",
+    alt: {
+      sv: "Ståltrappa med räcken",
+      fi: "Teräsportaat kaiteineen"
+    }
+  },
     {
       // TEMP – Unsplash stock photo
       src: "https://images.unsplash.com/photo-1683470157197-ee1eb03d67cc",
@@ -129,6 +112,14 @@ window.MAXMET_IMAGES = {
       }
     },
     {
+    // TEMP – Unsplash stock photo
+    src: "https://images.unsplash.com/photo-1564182998523-6923112e7d6b",
+    alt: {
+      sv: "Vinkelslip bearbetar en stålbalk",
+      fi: "Kulmahiomakone työstää teräspalkkia"
+    }
+  },
+    {
       // TEMP – Unsplash stock photo
       src: "https://images.unsplash.com/photo-1548683726-203119be6a39",
       alt: {
@@ -136,6 +127,14 @@ window.MAXMET_IMAGES = {
         fi: "Valmiita metallilaippoja riveissä"
       }
     },
+    {
+    // TEMP – Unsplash stock photo
+    src: "https://images.unsplash.com/photo-1701788607416-f1b5dd5a09ec",
+    alt: {
+      sv: "Serie av perforerade metallvinklar",
+      fi: "Sarja rei'itettyjä metallikulmia"
+    }
+  },
     {
       // TEMP – Unsplash stock photo
       src: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122",

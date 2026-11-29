@@ -10,7 +10,7 @@ public/                ← THE WEBSITE (this folder is what Cloudflare publishes
   css/style.css        all styles (mobile-first)
   js/images.js         ← EVERY PHOTO: slot, URL, alt text in SV/FI
   js/i18n.js           ← ALL TEXT in Swedish and Finnish
-  js/main.js           language switch, image slots, gallery + lightbox, form, sticky call bar, scroll fade-ins
+  js/main.js           language switch, image slots, gallery + lightbox, quote modal, floating call button, scroll fade-ins
   _headers             Cloudflare headers (security + caching)
   robots.txt, sitemap.xml, favicon.svg
 wrangler.jsonc         Cloudflare Workers config (serves ./public as static assets, no build step)
@@ -82,7 +82,7 @@ Go to **Worker → Settings → Domains & Routes → Add → Custom domain**, e.
 |---|---|
 | Company | Maxmet Ab (Finnish pages: Maxmet Oy) – Aktiebolag / Osakeyhtiö |
 | FO-nummer / Y-tunnus | 3663632-6 |
-| Location | Kyrkslätt / Kirkkonummi (municipality only – **never publish a street address**) |
+| Location | Kyrkslätt (SV) / Kirkkonummi (FI) – municipality only, **never publish a street address** |
 | Founded | 2026 |
 | Contact person | Niko Salmbal |
 | Phone | 040 738 8640 (`tel:+358407388640`) |
@@ -111,10 +111,12 @@ The site is in **Swedish (default, `/`) and Finnish (`/?lang=fi`)** only.
 - On a first visit, browsers set to Finnish get Finnish; everyone else gets Swedish.
 - `<html lang>`, the title, the meta description, `canonical`, `og:url` and `og:locale` follow the language shown, so they match the `hreflang` tags in `index.html` and `sitemap.xml`.
 
-### Form
-- **Formspree:** create a form, then replace `YOUR_FORM_ID`. The form already sends via `fetch` and shows success and error messages in the current language.
-- **Cloudflare:** add a Worker script (`main` in `wrangler.jsonc`) that handles `POST /api/quote` and emails or stores the request, then point `action` to `/api/quote`.
-- While the action still contains `YOUR_FORM_ID`, submitting shows a "not connected yet" notice instead of sending.
+### Quote form (pop-up)
+The form lives in a modal (`#quote-modal` in `public/index.html`), not on the page. Every element with `data-quote` opens it; service rows also carry `data-service`, which pre-fills "Förfrågan gäller: <service>" (never overwriting what the visitor typed).
+- **Until an endpoint is set** (the action still contains `YOUR_FORM_ID`), sending opens the visitor's email app with the message filled in, addressed to info@maxmet.fi, and the modal shows a "Nästan klart" note.
+- **Formspree:** create a form, then replace `YOUR_FORM_ID`. The form then sends via `fetch` and shows a success view or an error message in the current language.
+- **Cloudflare:** add a Worker script (`main` in `wrangler.jsonc`) that handles `POST /api/quote`, then point `action` to `/api/quote`.
+- Phones: bottom sheet, closes with the X, a swipe down on its header, a tap on the dimmed background or Esc. Page scroll is locked and focus stays inside while it is open.
 
 ## Replacing photos
 
@@ -128,22 +130,13 @@ Open `public/js/images.js` and change the `src` of a slot. Each `// TEMP` line m
 - Remember to update the alt text (`sv`, `fi`).
 - Also replace the share image (`og:image`) in `public/index.html` with a 1200×630 photo.
 
-## Call options
+## Layout notes
 
-Everywhere "Begär offert" appears, a call option sits next to it:
-
-- **Header, desktop:** the phone number plus the "Begär offert" button.
-- **Header, phone/tablet:** a round orange phone button next to the menu button (on tablets it also shows the number).
-- **Mobile menu:** "Ring direkt" and "Begär offert" at the bottom.
-- **Hero:** "Ring oss" (primary) and "Begär offert" (secondary).
-- **Contact section:** "Ring direkt" and "Skicka e-post" buttons.
-- **Sticky call bar (phones under 768px):** "Ring" and "Begär offert".
-  - It appears after you scroll past the hero.
-  - It hides while the contact section is on screen or the menu is open.
-  - It sits above the iPhone home bar (`env(safe-area-inset-bottom)`).
-  - The footer has extra bottom padding, so the bar never covers it.
-
-Service cards are links. Tapping one jumps to the form and pre-fills the message with "Förfrågan gäller: <service>". It never overwrites text the visitor already typed.
+- **Header:** logo, FI | SV, and light ring-style phone + menu buttons on phones; on desktop the nav, the number, one "Begär offert" button and FI | SV. It shrinks slightly on scroll.
+- **Hero:** one primary button ("Begär offert") plus a plain "eller ring 040 738 8640" link; a small one-line info row (Kyrkslätt · Grundat 2026 · Företag & privat).
+- **Services:** a compact list; each row opens the quote modal.
+- **Gallery:** the first 6 photos from `js/images.js` show (a swipe row on phones, a bento grid on larger screens); "Visa fler bilder" reveals the rest. Photo 1, 7, 13 … are the large tiles on desktop.
+- **Floating button (phones under 768px):** a small pill (phone icon + "Begär offert") bottom right, above the iPhone home bar. It appears after the hero and hides over the contact section and while the menu or modal is open.
 
 ## Editing text
 
@@ -151,10 +144,7 @@ All text lives in `public/js/i18n.js`. Swedish is also written directly in `publ
 
 ## Quality checks (last run)
 
-- **Lighthouse (mobile):** Performance 99, Accessibility 100, Best Practices 100, SEO 100.
-- **Phone widths:** tested at 360, 375, 390 and 430px.
-  - No horizontal scroll and no text under 15px.
-  - Every tap target is at least 44×44px.
-  - The hero heading, lead and both buttons fit on the first screen, including a 375×667 iPhone SE.
-- **Buttons and fields:** buttons are 52px tall; form fields are 52px tall with 16px text, so iOS doesn't zoom in.
+- **Lighthouse (mobile):** Performance 98, Accessibility 100, Best Practices 100, SEO 100. Layout shift 0.
+- **Phone widths:** tested at 360, 390 and 430px plus 1280px desktop. No horizontal scroll; every tap target is at least 44px.
+- **Form fields:** 48px tall with 16px text, so iOS doesn't zoom in; `type="email"` / `type="tel"` bring up the right keyboards.
 - **Motion:** respects `prefers-reduced-motion`.
