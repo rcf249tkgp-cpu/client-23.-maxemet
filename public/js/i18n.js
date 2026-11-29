@@ -8,7 +8,7 @@
 window.MAXMET_I18N = {
   sv: {
     "meta.title": "Maxmet Ab – Metallarbeten och svetsning i Kyrkslätt",
-    "meta.description": "Maxmet är en ny metallverkstad i Kyrkslätt. Specialtillverkning, svetsning, plåtarbeten, räcken och trappor, reparationer och småserier. Begär offert.",
+    "meta.description": "Maxmet är en metallverkstad i Kyrkslätt. Specialtillverkning, svetsning, plåtarbeten, räcken och trappor, reparationer och småserier. Begär offert.",
     "skip": "Hoppa till innehållet",
     "nav.about": "Om oss",
     "nav.services": "Tjänster",
@@ -30,8 +30,8 @@ window.MAXMET_I18N = {
     "hero.meta3": "Företag & privat",
 
     "about.eyebrow": "Om oss",
-    "about.title": "En ny verkstad med gammaldags noggrannhet",
-    "about.text": "Maxmet är en nygrundad metallverkstad i Kyrkslätt. Vi arbetar för både företag och privatpersoner – en enkel konsol får samma omsorg som ett helt trappräcke.",
+    "about.title": "En verkstad med gammaldags noggrannhet",
+    "about.text": "Maxmet är en metallverkstad i Kyrkslätt. Vi arbetar för både företag och privatpersoner – en enkel konsol får samma omsorg som ett helt trappräcke.",
     "about.t1.title": "Lokalt",
     "about.t1.text": "Du pratar direkt med den som gör jobbet.",
     "about.t2.title": "Skräddarsytt",
@@ -116,7 +116,7 @@ window.MAXMET_I18N = {
 
   fi: {
     "meta.title": "Maxmet Oy – Metallityöt ja hitsaus Kirkkonummella",
-    "meta.description": "Maxmet on uusi metallipaja Kirkkonummella. Mittatilaustyöt, hitsaus, ohutlevytyöt, kaiteet ja portaat, korjaukset sekä piensarjat. Pyydä tarjous.",
+    "meta.description": "Maxmet on metallipaja Kirkkonummella. Mittatilaustyöt, hitsaus, ohutlevytyöt, kaiteet ja portaat, korjaukset sekä piensarjat. Pyydä tarjous.",
     "skip": "Siirry sisältöön",
     "nav.about": "Meistä",
     "nav.services": "Palvelut",
@@ -138,8 +138,8 @@ window.MAXMET_I18N = {
     "hero.meta3": "Yrityksille & yksityisille",
 
     "about.eyebrow": "Meistä",
-    "about.title": "Uusi paja, vanhan koulun tarkkuus",
-    "about.text": "Maxmet on vastaperustettu metallipaja Kirkkonummella. Teemme töitä yrityksille ja yksityisasiakkaille – yksinkertainen kiinnike saa saman huolellisuuden kuin kokonainen porraskaide.",
+    "about.title": "Paja, vanhan koulun tarkkuus",
+    "about.text": "Maxmet on metallipaja Kirkkonummella. Teemme töitä yrityksille ja yksityisasiakkaille – yksinkertainen kiinnike saa saman huolellisuuden kuin kokonainen porraskaide.",
     "about.t1.title": "Paikallinen",
     "about.t1.text": "Asioit suoraan tekijän kanssa.",
     "about.t2.title": "Räätälöity",
