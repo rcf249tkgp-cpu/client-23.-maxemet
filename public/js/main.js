@@ -337,6 +337,23 @@
     }
   }
 
+  /* ---------------- Back to top (logos + "Till början") ----------------
+     Smooth scroll to the very top, closing the mobile menu first, and
+     without leaving "#top" in the address bar. */
+  function initTopLinks() {
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        setMenu(false);
+        window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+        if (location.hash) {
+          try { history.replaceState(null, '', location.pathname + location.search); } catch (err) { /* ignore */ }
+        }
+      });
+    });
+  }
+
   /* ---------------- Reveal on scroll ---------------- */
   function initReveal() {
     var els = document.querySelectorAll('.reveal');
@@ -543,6 +560,7 @@
   renderGallery();
   initLightbox();
   initHeader();
+  initTopLinks();
   initQuoteModal();
   initFab();
   applyLang(initialLang(), false);
