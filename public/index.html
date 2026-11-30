@@ -5,14 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Maxmet Ab – Metallarbeten och svetsning i Kyrkslätt</title>
   <meta name="description" content="Maxmet är en ny metallverkstad i Luoma, Kyrkslätt. Specialtillverkning, svetsning, plåtarbeten, räcken och trappor, reparationer och småserier. Begär offert.">
-  <meta name="theme-color" content="#121417">
+  <meta name="theme-color" content="#FFFFFF">
   <!-- TODO: replace https://maxmet.fi/ with the real domain (also in sitemap.xml, robots.txt and the JSON-LD below) -->
   <link rel="canonical" href="https://maxmet.fi/">
   <link rel="alternate" hreflang="sv" href="https://maxmet.fi/?lang=sv">
   <link rel="alternate" hreflang="fi" href="https://maxmet.fi/?lang=fi">
   <link rel="alternate" hreflang="en" href="https://maxmet.fi/?lang=en">
   <link rel="alternate" hreflang="x-default" href="https://maxmet.fi/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="site.webmanifest">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -68,7 +72,7 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <script>document.documentElement.classList.add('js')</script>
@@ -125,9 +129,11 @@
   <!-- PHONE: every tel: link uses the placeholder +358 00 000 0000 (href tel:+358000000000). TODO: replace all – see README -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="Maxmet">
-        <span class="logo-mark" aria-hidden="true"></span>
-        <span class="logo-text">MAXMET</span>
+      <a class="logo" href="/">
+        <picture>
+          <source type="image/webp" srcset="img/maxmet-logo-192.webp 192w, img/maxmet-logo-256.webp 256w, img/maxmet-logo-384.webp 384w, img/maxmet-logo-512.webp 512w" sizes="(min-width: 768px) 127px, 96px">
+          <img src="img/maxmet-logo-256.png" srcset="img/maxmet-logo-192.png 192w, img/maxmet-logo-256.png 256w, img/maxmet-logo-384.png 384w, img/maxmet-logo-512.png 512w" sizes="(min-width: 768px) 127px, 96px" width="1643" height="620" alt="Maxmet AB logo" decoding="async" fetchpriority="high">
+        </picture>
       </a>
 
       <nav class="nav" id="site-nav" aria-label="Huvudmeny" data-i18n-attr="aria-label:nav.main">
@@ -176,7 +182,7 @@
 
   <main id="main">
     <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero on-dark" aria-labelledby="hero-title">
       <div class="hero-media" data-slot="hero" data-sizes="100vw" data-eager></div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-content">
@@ -318,7 +324,7 @@
     </section>
 
     <!-- ============ HOW IT WORKS ============ -->
-    <section class="section process" id="process" aria-labelledby="process-title">
+    <section class="section process on-dark" id="process" aria-labelledby="process-title">
       <div class="container">
         <header class="section-head">
           <p class="eyebrow reveal" data-i18n="process.eyebrow">Så fungerar det</p>
@@ -446,12 +452,14 @@
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
+  <footer class="site-footer on-dark">
     <div class="container footer-grid">
       <div>
-        <a class="logo" href="#top" aria-label="Maxmet">
-          <span class="logo-mark" aria-hidden="true"></span>
-          <span class="logo-text">MAXMET</span>
+        <a class="logo" href="/">
+          <picture>
+            <source type="image/webp" srcset="img/maxmet-logo-white-192.webp 192w, img/maxmet-logo-white-256.webp 256w, img/maxmet-logo-white-384.webp 384w, img/maxmet-logo-white-512.webp 512w" sizes="127px">
+            <img src="img/maxmet-logo-white-256.png" srcset="img/maxmet-logo-white-192.png 192w, img/maxmet-logo-white-256.png 256w, img/maxmet-logo-white-384.png 384w, img/maxmet-logo-white-512.png 512w" sizes="127px" width="1643" height="620" alt="Maxmet AB logo" decoding="async" loading="lazy">
+          </picture>
         </a>
         <p class="footer-names">Maxmet Ab · Maxmet Oy · Maxmet Ltd</p>
       </div>
@@ -477,7 +485,7 @@
   </div>
 
   <!-- ============ LIGHTBOX ============ -->
-  <dialog class="lightbox" id="lightbox" aria-label="Galleri" data-i18n-attr="aria-label:gallery.eyebrow">
+  <dialog class="lightbox on-dark" id="lightbox" aria-label="Galleri" data-i18n-attr="aria-label:gallery.eyebrow">
     <figure class="lightbox-figure">
       <img class="lightbox-img" alt="" decoding="async">
       <figcaption class="lightbox-caption"><span class="lightbox-text"></span><span class="lightbox-count"></span></figcaption>
