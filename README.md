@@ -99,7 +99,7 @@ grep -rn "358407388640\|040 738 8640" public/
 | What | Where |
 |---|---|
 | Final service list | the services section in `public/index.html` + `services.*` keys in `public/js/i18n.js` |
-| Form endpoint | `public/index.html` → `<form action="https://formspree.io/f/YOUR_FORM_ID">` |
+| Form recipient | Worker secret `QUOTE_TO` in the Cloudflare dashboard (see "Quote form" below) |
 | Domain (`https://maxmet.fi/` placeholder) | `public/index.html` head (canonical, hreflang, og:url, JSON-LD), `public/js/main.js` (`SITE_URL`), `public/robots.txt`, `public/sitemap.xml` |
 | Photos | `public/js/images.js` (`TEMP` lines) and `og:image` in `public/index.html` |
 
@@ -113,10 +113,11 @@ The site is in **Swedish (default, `/`) and Finnish (`/?lang=fi`)** only.
 
 ### Quote form (pop-up)
 The form lives in a modal (`#quote-modal` in `public/index.html`), not on the page. Fields: Namn*, Företag, E-post*, Telefon, Typ av projekt (select), Meddelande*. Every element with `data-quote` opens it; service rows also carry `data-service`, which pre-selects that service as "Typ av projekt" (never overriding a choice already made).
-- **Until an endpoint is set** (the action still contains `YOUR_FORM_ID`), sending opens the visitor's email app with the message filled in, addressed to info@maxmet.fi, and the modal shows a "Nästan klart" note.
-- **Formspree:** create a form, then replace `YOUR_FORM_ID`. The form then sends via `fetch` and shows a success view or an error message in the current language.
-- **Cloudflare:** add a Worker script (`main` in `wrangler.jsonc`) that handles `POST /api/quote`, then point `action` to `/api/quote`.
-- **File uploads are not offered.** The site has no backend that can receive files. With Formspree they need a paid plan; with a Cloudflare Worker they need an email/storage setup on the real domain.
+- **Sending:** the form posts to `/api/quote`. The Worker `src/worker.js` checks the fields and emails them through **Cloudflare Email Routing** (the `send_email` binding in `wrangler.jsonc`). The visitor sees the success view or an error message in the current language.
+- **The email** comes from `offert@forms.maxmet.fi` (Email Routing is enabled on the subdomain `forms.maxmet.fi` only, so the MX records and inbox of `maxmet.fi` are untouched). It lists all fields, and **Reply-To is the customer's address**, so pressing Reply answers the customer.
+- **Recipient = the Worker secret `QUOTE_TO`.** To change it: (1) Cloudflare → maxmet.fi → Email → Email Routing → Destination addresses → add the new address and click the link in the verification email; (2) Workers & Pages → client-23--maxemet → Settings → Variables and Secrets → edit `QUOTE_TO`. No code change or deploy needed. If `QUOTE_TO` is missing or not verified, the visitor sees the error message.
+- **Spam protection:** a hidden honeypot field (`_gotcha`; if filled, the Worker answers OK but sends nothing), posts only from the site's own pages, length limits, and at most 5 sends per minute per IP (Cloudflare rate limiting).
+- **File uploads are not offered.** The Worker only sends text.
 - Phones: bottom sheet, closes with the X, a swipe down on its header, a tap on the dimmed background or Esc. Page scroll is locked and focus stays inside while it is open.
 
 ## Replacing photos

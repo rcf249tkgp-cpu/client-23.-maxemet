@@ -4,9 +4,18 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "client-23--maxemet",
   "compatibility_date": "2025-11-01",
+  // Handles POST /api/quote (the quote form); every other request is served from ./public
+  "main": "src/worker.js",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     // Unknown URLs get public/404.html with a real 404 status
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Quote-form email via Cloudflare Email Routing. No fixed recipient here: the Worker
+  // sends to the secret QUOTE_TO, which must be a verified Email Routing destination.
+  "send_email": [{ "name": "QUOTE_MAIL" }],
+  // Spam protection: at most 5 form sends per minute per visitor IP
+  "ratelimits": [{ "name": "QUOTE_LIMITER", "namespace_id": "2301", "simple": { "limit": 5, "period": 60 } }]
 }

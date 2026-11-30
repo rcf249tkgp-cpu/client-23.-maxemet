@@ -378,14 +378,11 @@
       </div>
       <div class="modal-body">
         <!--
-          TODO: connect the form.
-          Option A – Formspree: create a form at formspree.io and replace YOUR_FORM_ID below.
-          Option B – Cloudflare Worker: point action to e.g. /api/quote.
-          File uploads are not offered: there is no backend that can receive files yet.
-          While the action still contains YOUR_FORM_ID, sending opens the visitor's email app
-          with the message filled in (to info@maxmet.fi) instead.
+          The form posts to /api/quote, handled by the Cloudflare Worker (src/worker.js),
+          which emails it via Cloudflare Email Routing to the address in the QUOTE_TO secret.
+          File uploads are not offered: the Worker only sends text.
         -->
-        <form class="quote-form" id="quote-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <form class="quote-form" id="quote-form" action="/api/quote" method="POST" novalidate>
           <p class="modal-intro" id="quote-intro" data-i18n="form.intro">Berätta kort vad du behöver så återkommer vi med pris och tidtabell.</p>
           <div class="field">
             <label for="f-name"><span data-i18n="form.name">Namn</span> <span class="req" aria-hidden="true">*</span></label>
