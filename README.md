@@ -12,11 +12,7 @@ public/                ← THE WEBSITE (this folder is what Cloudflare publishes
   js/i18n.js           ← ALL TEXT in Swedish, Finnish and English
   js/main.js           language switch, image slots, gallery + lightbox, form, sticky call bar, scroll fade-ins
   _headers             Cloudflare headers (security + caching)
-  img/maxmet-logo*     official logo, transparent (maxmet-logo = black for light backgrounds,
-                       maxmet-logo-white = for dark backgrounds). Full-size masters + 192–512px PNG/WebP.
-  favicon.ico, favicon-*.png, apple-touch-icon.png, icon-192/512.png, site.webmanifest
-                       icons made from the M symbol of the logo
-  robots.txt, sitemap.xml
+  robots.txt, sitemap.xml, favicon.svg
 wrangler.jsonc         Cloudflare Workers config (serves ./public as static assets, no build step)
 package.json           shortcuts: npm run dev / npm run deploy (no dependencies to install)
 README.md              this file (not published)
@@ -140,7 +136,7 @@ Open `public/js/images.js` and change the `src` of a slot. Each `// TEMP` line m
 Everywhere "Begär offert" appears, a call option sits next to it:
 
 - **Header, desktop:** the phone number plus the "Begär offert" button.
-- **Header, phone/tablet:** a round black phone button next to the menu button (on tablets it also shows the number).
+- **Header, phone/tablet:** a round orange phone button next to the menu button (on tablets it also shows the number).
 - **Mobile menu:** "Ring direkt" and "Begär offert" at the bottom.
 - **Hero:** "Ring oss" (primary) and "Begär offert" (secondary).
 - **Contact section:** "Ring direkt" and "Skicka e-post" buttons.
@@ -165,12 +161,3 @@ All text lives in `public/js/i18n.js`. Swedish is also written directly in `publ
   - The hero heading, lead and both buttons fit on the first screen, including a 375×667 iPhone SE.
 - **Buttons and fields:** buttons are 52px tall; form fields are 52px tall with 16px text, so iOS doesn't zoom in.
 - **Motion:** respects `prefers-reduced-motion`.
-
-## Brand
-
-- Colours (from the logo): black `#16181B` (headings, buttons), steel grey `#6B6E75` (accents, hover, dividers),
-  light grey `#9A9BA1`, white `#FFFFFF`. All defined once at the top of `css/style.css`.
-- Sections are light by default. Add class `on-dark` to a section to make it dark (used on hero, "how it works",
-  footer and lightbox) – use the white logo (`img/maxmet-logo-white-*`) inside dark sections.
-- Fonts: Archivo Expanded (headings, `font-stretch: 125%`) and Archivo (body), from Google Fonts.
-- Never stretch the logo: set only its height in CSS (36px mobile / 48px desktop), width follows.
