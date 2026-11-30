@@ -84,7 +84,7 @@ Go to **Worker → Settings → Domains & Routes → Add → Custom domain**, e.
 | FO-nummer / Y-tunnus | 3663632-6 |
 | Location | Kyrkslätt (SV) / Kirkkonummi (FI) – municipality only, **never publish a street address** |
 | Founded | 2026 |
-| Contact person | Niko Salmbal |
+| Contact person | Niko Savunen |
 | Phone | 040 738 8640 (`tel:+358407388640`) |
 | Email | info@maxmet.fi |
 

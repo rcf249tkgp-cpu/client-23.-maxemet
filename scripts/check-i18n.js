@@ -31,7 +31,7 @@ imgs.forEach((img, i) => LANGS.forEach(l => { if (!img.alt || !img.alt[l]) probl
 // Visible text in <body> that is not inside an element with data-i18n
 const body = html.slice(html.indexOf('<body'), html.lastIndexOf('</body>'))
   .replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '');
-const allowed = /^(MAXMET|Maxmet|Niko Salmbal|040 738 8640|info@maxmet\.fi|3663632-6|2026|0[1-6]|[1-3]|FI|SV|\*|·|\(|\)|©|\.|© 2026|\(\+\d+\))$/;
+const allowed = /^(MAXMET|Maxmet|Niko Savunen|040 738 8640|info@maxmet\.fi|3663632-6|2026|0[1-6]|[1-3]|FI|SV|\*|·|\(|\)|©|\.|© 2026|\(\+\d+\))$/;
 const re = /<([a-z0-9]+)([^>]*)>([^<]+)</gi;
 for (const m of body.matchAll(re)) {
   const text = m[3].replace(/\s+/g, ' ').trim();
