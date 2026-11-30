@@ -1,0 +1,27 @@
+from: Maxmet webbformulär <offert@forms.maxmet.fi>
+to: <test-recipient@example.com>
+reply-to: Åsa Öberg <asa.oberg@example.com>
+subject: Offertförfrågan: Åsa Öberg, Bygg & Fönster Ab
+date: Mon, 30 Nov 2026 09:40:24 +0000
+message-id: <1FDiN9MkCrkz2LBx33r9HPEoHlByzzFAhJ9K@forms.maxmet.fi>
+mime-version: 1.0
+content-type: text/plain; charset=utf-8
+content-transfer-encoding: base64
+
+Ny offertförfrågan från webbplatsen
+
+Namn:           Åsa Öberg
+Företag:        Bygg & Fönster Ab
+E-post:         asa.oberg@example.com
+Telefon:        040 123 4567
+Typ av projekt: Specialtillverkning
+Språk på sidan: Svenska
+Skickat:        30.11.2026 11.40 (finsk tid)
+
+Meddelande:
+Hej!
+Vi behöver ett nytt räcke till terrassen, ca 12 m.
+Kan ni komma och mäta nästa vecka?
+
+—
+Svara på detta mejl så går svaret direkt till kunden (asa.oberg@example.com).

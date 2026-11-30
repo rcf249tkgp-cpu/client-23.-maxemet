@@ -43,15 +43,7 @@ The Worker is connected to this GitHub repo through **Workers Builds**, and ever
 - **Deploy command:** `npx wrangler deploy` (the default).
 - **Root directory:** `/`.
 
-The deploy uses `wrangler.jsonc`:
-
-```jsonc
-{
-  "name": "client-23--maxemet",
-  "compatibility_date": "2025-11-01",
-  "assets": { "directory": "./public", "not_found_handling": "404-page" }
-}
-```
+The deploy uses `wrangler.jsonc`: the Worker script `src/worker.js` (quote form at `/api/quote`), the static site in `./public`, the `send_email` binding and the rate limiter (see "Quote form" below).
 
 If you rename the Worker in the dashboard, change `name` here too. Otherwise the build fails with a name mismatch.
 

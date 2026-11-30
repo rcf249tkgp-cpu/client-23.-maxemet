@@ -1,0 +1,27 @@
+from: Maxmet webbformulär <offert@forms.maxmet.fi>
+to: <test-recipient@example.com>
+reply-to: Jääskeläinen Päivi <paivi.j@example.fi>
+subject: Offertförfrågan: Jääskeläinen Päivi, Rakennus Oy
+date: Mon, 30 Nov 2026 09:40:25 +0000
+message-id: <wOHgvjhQsiLUqRNrBAcbqbfhujXLaUqeAGbA@forms.maxmet.fi>
+mime-version: 1.0
+content-type: text/plain; charset=utf-8
+content-transfer-encoding: base64
+
+Ny offertförfrågan från webbplatsen
+
+Namn:           Jääskeläinen Päivi
+Företag:        Rakennus Oy
+E-post:         paivi.j@example.fi
+Telefon:        +358 50 765 4321
+Typ av projekt: Mittatilaustyöt
+Språk på sidan: Finska
+Skickat:        30.11.2026 11.40 (finsk tid)
+
+Meddelande:
+Hei!
+Tarvitsemme portaat ja kaiteet omakotitaloon.
+Voitteko antaa tarjouksen?
+
+—
+Svara på detta mejl så går svaret direkt till kunden (paivi.j@example.fi).

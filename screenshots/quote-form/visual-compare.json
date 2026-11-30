@@ -1,0 +1,114 @@
+[
+  {
+    "view": "desktop",
+    "lang": "sv",
+    "state": "page-full",
+    "size": "1440x4729",
+    "diffPixels": 0
+  },
+  {
+    "view": "desktop",
+    "lang": "sv",
+    "state": "form-open",
+    "size": "1440x900",
+    "diffPixels": 0
+  },
+  {
+    "view": "desktop",
+    "lang": "sv",
+    "state": "form-errors",
+    "size": "1440x900",
+    "diffPixels": 0
+  },
+  {
+    "view": "desktop",
+    "lang": "sv",
+    "state": "form-bottom",
+    "size": "1440x900",
+    "diffPixels": 0
+  },
+  {
+    "view": "desktop",
+    "lang": "fi",
+    "state": "page-full",
+    "size": "1440x4751",
+    "diffPixels": 0
+  },
+  {
+    "view": "desktop",
+    "lang": "fi",
+    "state": "form-open",
+    "size": "1440x900",
+    "diffPixels": 0
+  },
+  {
+    "view": "desktop",
+    "lang": "fi",
+    "state": "form-errors",
+    "size": "1440x900",
+    "diffPixels": 0
+  },
+  {
+    "view": "desktop",
+    "lang": "fi",
+    "state": "form-bottom",
+    "size": "1440x900",
+    "diffPixels": 0
+  },
+  {
+    "view": "mobile",
+    "lang": "sv",
+    "state": "page-full",
+    "size": "390x5205",
+    "diffPixels": 0
+  },
+  {
+    "view": "mobile",
+    "lang": "sv",
+    "state": "form-open",
+    "size": "390x844",
+    "diffPixels": 0
+  },
+  {
+    "view": "mobile",
+    "lang": "sv",
+    "state": "form-errors",
+    "size": "390x844",
+    "diffPixels": 0
+  },
+  {
+    "view": "mobile",
+    "lang": "sv",
+    "state": "form-bottom",
+    "size": "390x844",
+    "diffPixels": 0
+  },
+  {
+    "view": "mobile",
+    "lang": "fi",
+    "state": "page-full",
+    "size": "390x5299",
+    "diffPixels": 0
+  },
+  {
+    "view": "mobile",
+    "lang": "fi",
+    "state": "form-open",
+    "size": "390x844",
+    "diffPixels": 0
+  },
+  {
+    "view": "mobile",
+    "lang": "fi",
+    "state": "form-errors",
+    "size": "390x844",
+    "diffPixels": 0
+  },
+  {
+    "view": "mobile",
+    "lang": "fi",
+    "state": "form-bottom",
+    "size": "390x844",
+    "diffPixels": 0
+  }
+]

@@ -1,0 +1,227 @@
+[
+  {
+    "name": "GET / → 200 (site served as before)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Unknown URL → 404 page with 404 status",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "GET /robots.txt → 200",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "SV: empty submit shows validation message",
+    "ok": true,
+    "detail": "\"Fyll i de obligatoriska fälten.\""
+  },
+  {
+    "name": "SV: service button pre-selects project type",
+    "ok": true,
+    "detail": "\"Specialtillverkning\""
+  },
+  {
+    "name": "SV: POST /api/quote → 200 and success view",
+    "ok": true,
+    "detail": "\"Tack för din förfrågan!\""
+  },
+  {
+    "name": "SV: exactly one email sent",
+    "ok": true,
+    "detail": "1"
+  },
+  {
+    "name": "SV: To = QUOTE_TO",
+    "ok": true,
+    "detail": "<test-recipient@example.com>"
+  },
+  {
+    "name": "SV: From = offert@forms.maxmet.fi",
+    "ok": true,
+    "detail": "Maxmet webbformulär <offert@forms.maxmet.fi>"
+  },
+  {
+    "name": "SV: Reply-To = customer",
+    "ok": true,
+    "detail": "Åsa Öberg <asa.oberg@example.com>"
+  },
+  {
+    "name": "SV: Subject has name + company",
+    "ok": true,
+    "detail": "Offertförfrågan: Åsa Öberg, Bygg & Fönster Ab"
+  },
+  {
+    "name": "SV: email field \"Namn\"",
+    "ok": true,
+    "detail": "Åsa Öberg"
+  },
+  {
+    "name": "SV: email field \"Företag\"",
+    "ok": true,
+    "detail": "Bygg & Fönster Ab"
+  },
+  {
+    "name": "SV: email field \"E-post\"",
+    "ok": true,
+    "detail": "asa.oberg@example.com"
+  },
+  {
+    "name": "SV: email field \"Telefon\"",
+    "ok": true,
+    "detail": "040 123 4567"
+  },
+  {
+    "name": "SV: email field \"Typ av projekt\"",
+    "ok": true,
+    "detail": "Specialtillverkning"
+  },
+  {
+    "name": "SV: email field \"Språk på sidan\"",
+    "ok": true,
+    "detail": "Svenska"
+  },
+  {
+    "name": "SV: email contains full message (line breaks kept)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "FI: empty submit shows validation message",
+    "ok": true,
+    "detail": "\"Täytä pakolliset kentät.\""
+  },
+  {
+    "name": "FI: service button pre-selects project type",
+    "ok": true,
+    "detail": "\"Mittatilaustyöt\""
+  },
+  {
+    "name": "FI: POST /api/quote → 200 and success view",
+    "ok": true,
+    "detail": "\"Kiitos tarjouspyynnöstäsi!\""
+  },
+  {
+    "name": "FI: exactly one email sent",
+    "ok": true,
+    "detail": "1"
+  },
+  {
+    "name": "FI: To = QUOTE_TO",
+    "ok": true,
+    "detail": "<test-recipient@example.com>"
+  },
+  {
+    "name": "FI: From = offert@forms.maxmet.fi",
+    "ok": true,
+    "detail": "Maxmet webbformulär <offert@forms.maxmet.fi>"
+  },
+  {
+    "name": "FI: Reply-To = customer",
+    "ok": true,
+    "detail": "Jääskeläinen Päivi <paivi.j@example.fi>"
+  },
+  {
+    "name": "FI: Subject has name + company",
+    "ok": true,
+    "detail": "Offertförfrågan: Jääskeläinen Päivi, Rakennus Oy"
+  },
+  {
+    "name": "FI: email field \"Namn\"",
+    "ok": true,
+    "detail": "Jääskeläinen Päivi"
+  },
+  {
+    "name": "FI: email field \"Företag\"",
+    "ok": true,
+    "detail": "Rakennus Oy"
+  },
+  {
+    "name": "FI: email field \"E-post\"",
+    "ok": true,
+    "detail": "paivi.j@example.fi"
+  },
+  {
+    "name": "FI: email field \"Telefon\"",
+    "ok": true,
+    "detail": "+358 50 765 4321"
+  },
+  {
+    "name": "FI: email field \"Typ av projekt\"",
+    "ok": true,
+    "detail": "Mittatilaustyöt"
+  },
+  {
+    "name": "FI: email field \"Språk på sidan\"",
+    "ok": true,
+    "detail": "Finska"
+  },
+  {
+    "name": "FI: email contains full message (line breaks kept)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Honeypot filled → answers ok, sends nothing",
+    "ok": true,
+    "detail": "status 200, emails +0"
+  },
+  {
+    "name": "Invalid email → 400",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Missing name → 400",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Message over 5000 chars → 400",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Newline in name cannot add headers (no Bcc)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Post from another site → 403",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Post without Origin → 403",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "GET /api/quote → 405",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Rate limit: sends 1–5 OK, 6th and 7th → 429",
+    "ok": true,
+    "detail": "200,200,200,200,200,429,429"
+  },
+  {
+    "name": "Rate limit is per IP (another IP still OK)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "SV: UI shows error message when rate limited (after 4 sends)",
+    "ok": true,
+    "detail": "\"Något gick fel. Försök igen eller kontakta oss per telefon eller e-post.\""
+  },
+  {
+    "name": "FI: UI shows error message when rate limited (after 6 sends)",
+    "ok": true,
+    "detail": "\"Jokin meni pieleen. Yritä uudelleen tai ota yhteyttä puhelimitse tai sähköpostilla.\""
+  }
+]
