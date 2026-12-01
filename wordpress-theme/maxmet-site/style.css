@@ -1,0 +1,12 @@
+/*
+Theme Name: Maxmet
+Description: One-page website for Maxmet Ab / Maxmet Oy in Swedish and Finnish. Photos and the quote form's recipient are set in Appearance → Customize. No plugins needed.
+Version: 1.0.0
+Author: Maxmet
+Requires at least: 6.3
+Requires PHP: 7.4
+Text Domain: maxmet-site
+Update URI: false
+*/
+
+/* The site's styles are in assets/css/style.css (loaded by functions.php). */
