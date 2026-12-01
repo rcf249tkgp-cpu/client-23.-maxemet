@@ -67,7 +67,7 @@ function maxmet_customize_register( WP_Customize_Manager $wp_customize ) {
 		),
 		'about' => array(
 			'label'   => __( 'About photo ("Om oss")', 'maxmet-site' ),
-			'default' => 'about-600.webp',
+			'default' => 'about-640.webp',
 			'tip'     => __( 'Shown in a 4:5 frame; about 1200–1600 px wide.', 'maxmet-site' ),
 		),
 	);

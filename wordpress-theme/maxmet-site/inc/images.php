@@ -16,10 +16,20 @@ defined( 'ABSPATH' ) || exit;
 /** The theme's own photos (the ones the site was built with). */
 function maxmet_default_images() {
 	$u = maxmet_asset( 'img/photos/' );
+	$w = require __DIR__ . '/photo-sizes.php'; // pixel widths, written by build-photos.py
+
+	// "hero-640.webp 640w, hero-1920.webp 1920w"
+	$srcset = function ( $prefix, $widths ) use ( $u ) {
+		$parts = array();
+		foreach ( $widths as $name => $px ) {
+			$parts[] = "{$u}{$prefix}-{$name}.webp {$px}w";
+		}
+		return implode( ', ', $parts );
+	};
 
 	$hero = array(
-		'src'      => $u . 'hero-1280.webp',
-		'srcset'   => "{$u}hero-640.webp 640w, {$u}hero-1280.webp 1280w, {$u}hero-2000.webp 2000w",
+		'src'      => $u . 'hero-1920.webp',
+		'srcset'   => $srcset( 'hero', $w['hero'] ),
 		'position' => '65% 55%',
 		'alt'      => array(
 			'sv' => 'Svetsare i skyddshjälm svetsar, gnistor yr i verkstaden',
@@ -28,41 +38,39 @@ function maxmet_default_images() {
 	);
 
 	$about = array(
-		'src'    => $u . 'about-1200.webp',
-		'srcset' => "{$u}about-600.webp 600w, {$u}about-1200.webp 1200w",
+		'src'    => $u . 'about-1280.webp',
+		'srcset' => $srcset( 'about', $w['about'] ),
 		'alt'    => array(
 			'sv' => 'Svetsare arbetar på en stålkonstruktion i verkstaden',
 			'fi' => 'Hitsaaja työstää teräsrakennetta pajalla',
 		),
 	);
 
-	// [ width of the large file, sv, fi ] – in display order (photo 1 first)
+	// [ sv, fi ] – in display order (photo 1 first)
 	$g = array(
-		array( 933, 'Svetsning av en stålprofil', 'Teräsprofiilin hitsausta' ),
-		array( 1400, 'Specialtillverkade metalldelar på en ritning', 'Mittatilauksena valmistettuja metalliosia piirustuksen päällä' ),
-		array( 933, 'Laserskärning av stålplåt', 'Teräslevyn laserleikkausta' ),
-		array( 1400, 'Närbild på svetsning med gnistor', 'Lähikuva hitsauksesta ja kipinöistä' ),
-		array( 1050, 'Trappa med räcken i rostfritt stål', 'Portaikko ruostumattomin teräskaitein' ),
-		array( 1400, 'Plåt bockas i en kantpress', 'Ohutlevyä särmätään särmäyspuristimella' ),
-		array( 1400, 'Borrning i en metallstång', 'Metallitangon poraus' ),
-		array( 933, 'Ståltrappa med räcken', 'Teräsportaat kaiteineen' ),
-		array( 1120, 'TIG-svetsning på nära håll', 'TIG-hitsausta lähikuvassa' ),
-		array( 1120, 'Vinkelslip bearbetar en stålbalk', 'Kulmahiomakone työstää teräspalkkia' ),
-		array( 1098, 'Färdiga metallflänsar i rad', 'Valmiita metallilaippoja riveissä' ),
-		array( 1400, 'Serie av perforerade metallvinklar', "Sarja rei'itettyjä metallikulmia" ),
-		array( 1400, 'Slipning av metall med gnistor', 'Metallin hiontaa, kipinöitä' ),
-		array( 1400, 'Stålrullar i ett lager', 'Teräskeloja varastossa' ),
+		array( 'Svetsning av en stålprofil', 'Teräsprofiilin hitsausta' ),
+		array( 'Specialtillverkade metalldelar på en ritning', 'Mittatilauksena valmistettuja metalliosia piirustuksen päällä' ),
+		array( 'Laserskärning av stålplåt', 'Teräslevyn laserleikkausta' ),
+		array( 'Närbild på svetsning med gnistor', 'Lähikuva hitsauksesta ja kipinöistä' ),
+		array( 'Trappa med räcken i rostfritt stål', 'Portaikko ruostumattomin teräskaitein' ),
+		array( 'Plåt bockas i en kantpress', 'Ohutlevyä särmätään särmäyspuristimella' ),
+		array( 'Borrning i en metallstång', 'Metallitangon poraus' ),
+		array( 'Ståltrappa med räcken', 'Teräsportaat kaiteineen' ),
+		array( 'TIG-svetsning på nära håll', 'TIG-hitsausta lähikuvassa' ),
+		array( 'Vinkelslip bearbetar en stålbalk', 'Kulmahiomakone työstää teräspalkkia' ),
+		array( 'Färdiga metallflänsar i rad', 'Valmiita metallilaippoja riveissä' ),
+		array( 'Serie av perforerade metallvinklar', "Sarja rei'itettyjä metallikulmia" ),
+		array( 'Slipning av metall med gnistor', 'Metallin hiontaa, kipinöitä' ),
+		array( 'Stålrullar i ett lager', 'Teräskeloja varastossa' ),
 	);
 	$gallery = array();
-	foreach ( $g as $i => $row ) {
-		$n         = sprintf( '%02d', $i + 1 );
-		$small     = "{$u}gallery-{$n}-450.webp";
-		$large     = "{$u}gallery-{$n}-full.webp";
+	foreach ( $g as $i => $alt ) {
+		$prefix    = sprintf( 'gallery-%02d', $i + 1 );
 		$gallery[] = array(
-			'src'    => $small,
-			'srcset' => "{$small} 450w, {$large} {$row[0]}w",
-			'full'   => $large,
-			'alt'    => array( 'sv' => $row[1], 'fi' => $row[2] ),
+			'src'    => "{$u}{$prefix}-600.webp",
+			'srcset' => $srcset( $prefix, $w['gallery'][ $i ] ),
+			'full'   => "{$u}{$prefix}-1200.webp",
+			'alt'    => array( 'sv' => $alt[0], 'fi' => $alt[1] ),
 		);
 	}
 
